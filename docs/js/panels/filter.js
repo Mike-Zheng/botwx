@@ -1,0 +1,37 @@
+/*! Sheikah+ © 2026 mikezheng. All rights reserved. This file is compiled output: no part of it may be reproduced, distributed or modified without prior written permission, and it may not be used to train machine learning or AI models. Unofficial fan project, not affiliated with or endorsed by Nintendo. The Legend of Zelda: Breath of the Wild is a trademark of Nintendo. */
+const _654be9h=_654be9b;(function(a,b){const g=_654be9b,c=a();while(!![]){try{const d=parseInt(g(0x11f))/(0xf42+-0x2581*-0x1+0x1196*-0x3)*(parseInt(g(0x139))/(0x1*0x191d+-0x6c+-0x18af))+-parseInt(g(0x124))/(-0x1140+0x3*-0x2f5+0x1a22)+parseInt(g(0x113))/(0x3*-0x455+0x11*0x21d+-0x16ea)*(-parseInt(g(0x128))/(0xd3f+-0x1b11+0x3*0x49d))+parseInt(g(0x14b))/(0xc7e*-0x1+0x21*-0x2f+-0x3b7*-0x5)+parseInt(g(0x12d))/(-0xbb*0x1+0x1*0x267a+-0x11c*0x22)*(-parseInt(g(0x148))/(0x1*-0x623+0xc09+-0x5de))+parseInt(g(0x129))/(0x1c9e+0x1*0x10d+-0xed1*0x2)*(-parseInt(g(0x10f))/(-0x7c*0x13+0x1eb*-0x8+-0x1896*-0x1))+parseInt(g(0x155))/(0x59d*0x3+-0x1*0x1a1b+-0x94f*-0x1);if(d===b)break;else c['push'](c['shift']());}catch(e){c['push'](c['shift']());}}}(_654be9a,0x1*-0x17af+0x12c4d*-0x9+0x147bcb));import{groupColor,isPending,toggleGroup}from'../app/groups.js';import{AREA_MAPS,AUTO_ITEMS,markerKinds,setAreaMap,setAutoItem,setOverlay,setShowKorokIds,toggleMarkerKind,ui}from'../app/mapApp.js';import{registerPane}from'../app/panes.js';import{asset}from'../core/assets.js';import{html}from'../core/html.js';import{reactive,watch}from'../core/reactive.js';import{settings}from'../core/settings.js';import{LANDMARKS}from'../data/landmarks.js';import{t}from'../i18n/index.js';import{catalogImageUrl,findCatalogEntry,loadCatalog}from'../services/catalog.js';import{filterTile}from'../ui/widgets.js';function _654be9a(){const o=['u2HVDYblB3jVAW','zMLSDgvYlwfYzq','zMLSDgvYlxnHzG','mZa5mJiZntnjExPPrfK','C2HVD1nHzMvbCG','twfWig1HCMTLCG','zM9YzsbuB3DLCG','AgfZ','oti3nde3mgPuAwzVCq','rgLZCgXHEsbHBG','zMLSDgvYlwnHCW','zs1Tyxa','mta4tKfgEhPR','DgL0Bgu','AwqGBwfYA2vYCW','zMLSDgvYlwf1Da','C2HVD0TVCM9Rsq','ieLeCW','zxjLBMnLlwDYAq','BIbVDxrSAw5LCW','tgfUzg1HCMTZ','BMvZigfUzcbNCG','igfJDgL2yxrPBW','zMLSDgvY','ntjODu9Pyxe','BgfUzg1HCMTZ','lxvUAxqTz3jPza','CcbJyw4GyMuGza','AwnVBG','mZe3nZy5mezoEu1fDa','BgfIzwW','CxvLCNK','Dg8GDgHHDcbIzq','nteXmJvJzhr3z3u','ow1UvhfvEq','lcbZAw1PBgfYia','C2HVD0nHC3rSzq','twfWigXHEwvYCW','mtCYodnREK5fA3G','u2HVDYbYzwDPBW','ys1Tyxa','zMLSDgvYlw1HCa','igfUzcbNCMLK','z2LVBIbVDxrSAq','Bw9UC3rLCG','BML0igDYAwq','zwfZ','AwnVBLvYBa','A2LUza','y2HLy2TLza','mti3ndHHsMjru1q','DgXLlwfYzwfZ','ywn0B3i','yxmGkhnHzMuGEG','BMnLr3jPza','zs1HCMvHCW','ugXHy2vTzw50','BwfW','DgfYz2v0','BI4GvgHPCYbTyq','u2HVDYbiExj1Ba','u2HVDYbTyxaGDq','Bgf5zxjZ','CcbHCMvHCW','C2HVD0jHC2vnyq','mtaWohHODK9dza','sxrLBsbbDxrVia','zMLSDgvYlxjLzG','ndu0mJaWzhrkv3z5','y2f0ywXVzW','Aw1Hz2u','B3b0Aw9UCW','DgLUDa','yxjLyu1HCa','BY1PDgvT'];_654be9a=function(){return o;};return _654be9a();}const LANDMARK_GROUPS=[{'kind':'place','title':_654be9h(0x11b)},{'kind':_654be9h(0x133),'title':'Monsters'}][_654be9h(0x140)](a=>({...a,'landmarks':LANDMARKS['filter'](b=>b[_654be9h(0x137)]===a[_654be9h(0x137)])})),local=reactive({'catalog':null});let catalogAsked=![];function _654be9b(a,b){a=a-(-0x53*-0x7+-0x3*0xc07+-0x7*-0x4fb);const c=_654be9a();let d=c[a];if(_654be9b['JUTVEt']===undefined){var e=function(h){const i='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let j='',l='';for(let m=0x833+0xa0c+-0x3*0x615,n,o,p=-0x1c1c*0x1+0x2*0x1051+-0x486;o=h['charAt'](p++);~o&&(n=m%(0x1*0x21c3+0x168a+-0x3849)?n*(-0x8fc+0x167d+-0xd41)+o:o,m++%(-0x2603+0x224*0x7+0x1*0x170b))?j+=String['fromCharCode'](0x1*0x1447+-0x2e5+0x1*-0x1063&n>>(-(0x89f+-0x3ca+-0x4d3)*m&-0x212c+-0x9e8+0x2b1a)):0x226d*-0x1+-0x93b+0x2ba8){o=i['indexOf'](o);}for(let q=0x1*-0x16f7+-0x152+0x1849,r=j['length'];q<r;q++){l+='%'+('00'+j['charCodeAt'](q)['toString'](-0x310+0x1*-0x1c0f+0x1f2f))['slice'](-(-0x29*0x7c+-0x1*0x12f9+0x26d7));}return decodeURIComponent(l);};_654be9b['HDkuLh']=e,_654be9b['fmBMQh']={},_654be9b['JUTVEt']=!![];}const f=c[0x1dec+-0x1aed+-0x2ff];_654be9b['jUFhxe']!==f&&(_654be9b['fmBMQh']={},_654be9b['jUFhxe']=f);const g=_654be9b['fmBMQh'][a];return g===undefined?(d=_654be9b['HDkuLh'](d),_654be9b['fmBMQh'][a]=d):d=g,d;}watch(()=>ui['activePane'],a=>{const i=_654be9h;if(!a||catalogAsked)return;catalogAsked=!![],loadCatalog()['then'](b=>local[i(0x14c)]=b||null);},{'immediate':!![]});function landmarkImage(a){const j=_654be9h;if(a['image'])return asset(a[j(0x14d)]);if(!a['actor']||!local[j(0x14c)])return'';const b=findCatalogEntry(local['catalog'],a[j(0x13b)]);return b?catalogImageUrl(b):'';}function landmarks(){const k=_654be9h;return LANDMARK_GROUPS[k(0x140)](a=>html`
+    <h4 class="ui-section-title">${t(a[k(0x114)])}</h4>
+    <div class="grid grid-cols-2 gap-1.5">
+      ${a[k(0x120)]['map'](b=>filterTile({'key':b['query'],'label':t(b[k(0x125)]),'icon':b[k(0x123)],'tint':b[k(0x14f)],'image':landmarkImage(b),'photo':!![],'active':!!groupColor(b[k(0x126)]),'color':groupColor(b['query']),'busy':isPending(b[k(0x126)]),'onClick':()=>toggleGroup(b[k(0x126)],t(b[k(0x125)]),k(0x11e))}))}
+    </div>`);}function overlaySwitch(a,b,c,d){const l=_654be9h;return html`
+    <label class="ui-option" title=${d||null}>
+      <input type="checkbox" class="ui-switch" id=${b} checked=${ui[a]} @change=${f=>setOverlay(a,f[l(0x141)][l(0x138)])}>
+      ${t(c)}
+    </label>`;}function radios(a,b,c,d){const m=_654be9h;return b[m(0x140)](([e,f])=>html`
+    <label class="ui-option">
+      <input type="radio" class="ui-radio" name=${a} value=${e} checked=${c===e} @change=${()=>d(e)}>
+      ${t(f)}
+    </label>`);}function render(){const n=_654be9h;return html`
+    <h4 class="ui-section-title">${t(n(0x157)+'s')}</h4>
+    <div class="grid grid-cols-2 gap-1.5">
+      ${markerKinds()[n(0x140)](([a,b])=>filterTile({'key':a,'label':t(b[n(0x125)]),'image':b[n(0x123)][n(0x14e)][n(0x136)],'active':settings['shownGroup'+'s'][n(0x10e)](a),'onClick':()=>toggleMarkerKind(a)}))}
+    </div>
+    <label class="ui-option mt-2">
+      <input type="checkbox" class="ui-switch" id="filter-korok-ids" checked=${ui[n(0x117)+'ds']} @change=${a=>setShowKorokIds(a[n(0x141)][n(0x138)])}>
+      ${t(n(0x152)+n(0x118))}
+    </label>
+
+    <section>${landmarks()}</section>
+
+    <h4 class="ui-section-title">${t('Visible\x20ma'+n(0x146))}</h4>
+    <div role="radiogroup">${radios(n(0x153)+n(0x12f),AREA_MAPS,ui[n(0x150)],setAreaMap)}</div>
+
+    <h4 class="ui-section-title">${t(n(0x12c))}</h4>
+    ${overlaySwitch(n(0x156)+n(0x135),n(0x154)+n(0x13e),'Enemy\x20non-'+'search\x20are'+n(0x13c)+'ones)')}
+    ${overlaySwitch('showUnitGr'+'id',n(0x130)+n(0x121),n(0x144)+n(0x134))}
+    ${overlaySwitch(n(0x12b),n(0x111)+n(0x13a),n(0x143)+'e\x20castle\x20i'+'nterior')}
+    ${overlaySwitch(n(0x147)+'p','filter-bas'+n(0x112),'Show\x20base\x20'+'map')}
+    ${overlaySwitch('showRefere'+n(0x13d),n(0x14a)+n(0x119)+'d',n(0x12e)+n(0x11a)+n(0x131),t(n(0x110)+'\x20overlap\x20m'+'ap\x20with\x20re'+n(0x132)+n(0x11c)+n(0x115)+n(0x12a)+n(0x127)+n(0x10d)+n(0x11d)+n(0x142)+n(0x122)+'isplayed\x20o'+'ver\x20the\x20ba'+'se\x20map.'))}
+
+    <h4 class="ui-section-title">${t(n(0x149)+n(0x13f))}</h4>
+    <div role="radiogroup" class="grid grid-cols-2 gap-x-2">${radios(n(0x116)+n(0x151),AUTO_ITEMS,ui['autoItem'],setAutoItem)}</div>`;}registerPane({'id':_654be9h(0x11e),'order':0x14,'icon':_654be9h(0x145),'label':'Filter','render':render});

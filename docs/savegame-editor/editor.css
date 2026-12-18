@@ -1,0 +1,432 @@
+/*
+	Savegame editor inside the "Advanced save editing" dialog of Sheikah+.
+	Replaces zelda-botw.css of the original editor: same class names (the scripts build rows, dialogs and
+	tooltips with them), laid out for a dialog and drawn in the Sheikah theme of css/app.css.
+*/
+
+:root{
+	color-scheme:dark;
+	--bg:#0b121c;
+	--surface:rgb(0 0 0 / .25);
+	--line:rgb(226 222 211 / .12);
+	--line-strong:rgb(226 222 211 / .26);
+	--text:#e9e1d1;
+	--muted:#ada593;
+	--dim:#857e70;
+	--tan:#e2ded3;
+	--sky:#3cd3fc;
+	--sky-soft:#7de3fd;
+	--sky-dark:#0a2f45;
+	--glow:rgb(79 192 255 / .55);
+	--danger:#fca5a5;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+	margin:0;
+	display:flex;
+	flex-direction:column;
+	overflow:hidden;
+	background:var(--bg);
+	color:var(--text);
+	font:13px/1.5 'Chiron GoRound TC','Noto Sans TC','Microsoft JhengHei','Hiragino Sans',system-ui,sans-serif;
+	-webkit-font-smoothing:antialiased;
+	cursor:default;
+}
+a{color:var(--sky)}
+a:hover{color:var(--sky-soft)}
+small{color:var(--muted)}
+
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{border-radius:99px;background:rgb(255 255 255 / .15);border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:rgb(255 255 255 / .25)}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+
+/* helpers used by the scripts */
+.hidden{display:none}
+.clickable{cursor:pointer}
+.help:hover{cursor:help}
+.text-left{text-align:left}
+.text-right{text-align:right}
+.text-center{text-align:center}
+.full-width{width:100%}
+
+/* ---- forms ---- */
+input[type=text],input[type=number],select{
+	height:28px;
+	min-width:0;
+	padding:0 8px;
+	border:1px solid var(--line-strong);
+	border-radius:6px;
+	background:rgb(0 0 0 / .35);
+	color:#efe9dd;
+	font:inherit;
+	font-size:12px;
+	transition:border-color .15s, box-shadow .15s;
+}
+select{cursor:pointer}
+input[type=text]:hover,input[type=number]:hover,select:hover{border-color:rgb(255 255 255 / .25)}
+input[type=text]:focus,input[type=number]:focus,select:focus{
+	outline:none;
+	border-color:rgb(60 211 252 / .7);
+	box-shadow:0 0 0 2px rgb(60 211 252 / .2);
+}
+input[type=text]:disabled{color:var(--muted);background:rgb(255 255 255 / .04);border-color:var(--line)}
+input.error{border-color:#f87171 !important;box-shadow:0 0 0 2px rgb(248 113 113 / .25) !important}
+input[type=checkbox]{width:15px;height:15px;margin:0;accent-color:#16b7e3;cursor:pointer;vertical-align:middle}
+option,optgroup{background:var(--bg);color:#efe9dd}
+label{cursor:pointer}
+
+/* ---- buttons: the two-layer border of the theme ---- */
+button{
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	gap:6px;
+	height:28px;
+	padding:0 12px;
+	border:1px solid rgb(226 222 211 / .3);
+	border-radius:4px;
+	background:rgb(0 0 0 / .4);
+	color:#efe9dd;
+	font:inherit;
+	font-size:12px;
+	font-weight:500;
+	white-space:nowrap;
+	cursor:pointer;
+	transition:border-color .15s, background-color .15s, box-shadow .15s, color .15s;
+}
+button:hover{
+	border-color:rgb(226 222 211 / .7);
+	background:rgb(0 0 0 / .55);
+	box-shadow:inset 0 0 6px 1px rgb(246 231 152 / .18), 0 0 8px rgb(227 227 200 / .25);
+}
+button:focus-visible{outline:2px solid rgb(60 211 252 / .7);outline-offset:1px}
+button:disabled{opacity:.4;pointer-events:none}
+button.colored.blue{
+	border-color:rgb(60 211 252 / .5);
+	background:rgb(10 47 69 / .8);
+	color:#d4f5fe;
+}
+button.colored.blue:hover{border-color:var(--sky);box-shadow:0 0 8px var(--glow)}
+.btn-icon{
+	width:14px;height:14px;flex:none;
+	fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* ---- top bar ---- */
+#toolbar{flex:none;border-bottom:1px solid var(--line);background:rgb(0 0 0 / .2)}
+.toolbar-inner{display:flex;align-items:center;gap:8px;padding:8px 16px}
+.file-name{font-weight:600;color:var(--tan)}
+.file-version{padding:1px 8px;border:1px solid rgb(60 211 252 / .3);border-radius:99px;color:var(--sky-soft);font-size:11px}
+.file-version small{margin:0 2px;color:var(--muted)}
+.toolbar-space{flex:1}
+
+/* ---- sections (left) and the selected one (right) ---- */
+#the-editor{flex:1;min-height:0}
+.editor-layout{display:flex;height:100%}
+.editor-nav{
+	flex:none;
+	display:flex;
+	flex-direction:column;
+	gap:2px;
+	width:168px;
+	padding:10px 8px;
+	overflow-y:auto;
+	border-right:1px solid var(--line);
+	background:rgb(0 0 0 / .2);
+}
+.nav-divider{height:1px;margin:6px 8px;background:linear-gradient(to right, transparent, rgb(226 222 211 / .3), transparent)}
+.tab-button{
+	justify-content:flex-start;
+	gap:10px;
+	height:36px;
+	padding:0 10px;
+	border-color:transparent;
+	border-radius:6px;
+	background:none;
+	color:var(--muted);
+	font-size:13px;
+}
+.tab-button:hover{border-color:transparent;background:rgb(60 211 252 / .1);box-shadow:none;color:#aeedfd}
+.tab-button.active{background:rgb(60 211 252 / .15);box-shadow:0 0 8px var(--glow);color:var(--sky-soft)}
+.tab-button span{overflow:hidden;text-overflow:ellipsis}
+/* img/icons/savegame-tabs.png holds ten 32px icons in a row: drawn in the text colour */
+i.tab-icon{
+	flex:none;
+	width:22px;height:22px;
+	background-color:currentColor;
+	-webkit-mask:url('../assets/img/icons/savegame-tabs.png') no-repeat 0 0 / 220px 22px;
+	mask:url('../assets/img/icons/savegame-tabs.png') no-repeat 0 0 / 220px 22px;
+}
+i.tab-icon.home{-webkit-mask-position-x:0;mask-position:0 0}
+i.tab-icon.weapons{-webkit-mask-position-x:-22px;mask-position:-22px 0}
+i.tab-icon.bows{-webkit-mask-position-x:-44px;mask-position:-44px 0}
+i.tab-icon.shields{-webkit-mask-position-x:-66px;mask-position:-66px 0}
+i.tab-icon.clothes{-webkit-mask-position-x:-88px;mask-position:-88px 0}
+i.tab-icon.materials{-webkit-mask-position-x:-110px;mask-position:-110px 0}
+i.tab-icon.food{-webkit-mask-position-x:-132px;mask-position:-132px 0}
+i.tab-icon.other{-webkit-mask-position-x:-154px;mask-position:-154px 0}
+i.tab-icon.horses{-webkit-mask-position-x:-176px;mask-position:-176px 0}
+i.tab-icon.master{-webkit-mask-position-x:-198px;mask-position:-198px 0}
+
+.editor-main{flex:1;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 0}
+.editor-main > div[id^=tab-]{padding-bottom:20px}
+
+h3{
+	display:flex;
+	align-items:center;
+	gap:8px;
+	margin:0 0 12px;
+	color:var(--tan);
+	font-size:15px;
+	font-weight:500;
+	letter-spacing:.04em;
+}
+h3::before{content:"";flex:none;width:4px;height:14px;border-radius:2px;background:var(--sky);box-shadow:0 0 6px var(--glow)}
+h4{display:flex;align-items:center;margin:0 0 10px;color:var(--tan);font-size:13px;font-weight:500}
+
+.card{padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.card h3{margin-bottom:8px;font-size:13px}
+
+/* ---- home ---- */
+.home-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:14px;align-items:start}
+.home-column{display:grid;gap:14px}
+.card-wide{grid-column:1 / -1}
+
+.field{display:flex;align-items:center;gap:12px;min-height:38px;padding:5px 0;border-top:1px solid rgb(226 222 211 / .07)}
+h3 + .field,.card > .field:first-child{border-top:none}
+.field > label,.field-label{flex:1;min-width:0;display:flex;align-items:center}
+.field > input[type=text],.field > select{flex:none;width:160px}
+.field > input.count,.field-actions input.count{width:64px;text-align:right}
+.field-value{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.field-actions{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px}
+.field-stacked{flex-direction:column;align-items:stretch;gap:6px;padding:8px 0}
+.field-stacked > label{flex:none;color:var(--muted);font-size:12px}
+.field-group{display:flex;gap:8px}
+.field-group > *{flex:1;width:0}
+
+.external-link-help{
+	display:inline-flex;align-items:center;justify-content:center;
+	width:18px;height:18px;
+	border:1px solid rgb(60 211 252 / .4);border-radius:50%;
+	font-size:11px;font-weight:700;text-decoration:none;
+}
+.external-link-help:hover{background:rgb(60 211 252 / .15)}
+
+/* pictures of the map app: img/icons/map and the catalog (img/catalog) */
+.botw-tool-icon{flex:none;display:inline-block;width:24px;height:24px;margin-right:8px;vertical-align:middle;object-fit:contain}
+.botw-tool-icon.round{border:1px solid rgb(226 222 211 / .4);border-radius:50%;object-fit:cover}
+.botw-tool-icon.horse-portrait{width:32px;height:32px}
+
+/* ---- item lists: one card per item, built by SavegameEditor._createItemRow ---- */
+.item-list{display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));gap:8px}
+.item-list-wide{grid-template-columns:repeat(auto-fill, minmax(440px, 1fr))}
+.row{display:flex;align-items:center;gap:10px}
+.row-items{
+	position:relative;
+	min-height:60px;
+	padding:8px 10px 8px 12px;
+	border:1px solid var(--line);
+	border-radius:6px;
+	background:var(--surface);
+	transition:border-color .15s;
+}
+.row-items:hover{border-color:rgb(60 211 252 / .3)}
+.row-items .columns{min-width:0}
+.row-items .c1{flex:none;width:42px;height:42px}
+.row-items .c1 img{display:block;width:100%;height:100%;object-fit:contain}
+.row-items .c6{flex:1}
+.row-items .c6 select{width:100%}
+.row-items .c3{flex:none;display:flex;gap:6px;width:200px}
+/* the modifier column holds an empty <div>; the menu and value of weapons, bows and shields are added next to it */
+.row-items .c3 > div:empty{display:none}
+.row-items .c3:not(:has(> select, > small)){display:none}
+.row-items .c3 select{flex:1;width:0}
+.row-items .c3 input{flex:none;width:64px}
+.row-items .c2{flex:none;width:92px}
+#container-clothes .c2{width:132px}
+.item-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item-name:hover{color:var(--sky-soft);text-decoration:underline;text-decoration-color:rgb(60 211 252 / .7);text-underline-offset:3px}
+.item-number{position:absolute;top:2px;left:5px;color:var(--dim);font:10px/1 Consolas,ui-monospace,monospace}
+.modifier-no-slot{color:var(--danger) !important}
+
+#add-item-button{
+	position:sticky;
+	bottom:0;
+	margin:0 -20px;
+	padding:10px 20px;
+	border-top:1px solid var(--line);
+	background:rgb(11 18 28 / .95);
+	text-align:center;
+}
+
+/* ---- horses ---- */
+.horse-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:12px;margin-bottom:12px}
+.horse-fields{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px}
+.horse-fields > *{width:100%}
+
+/* ---- master editor: category tree (zelda-botw.master.js) ---- */
+#master-editor-loading{padding:40px 0;color:var(--muted)}
+.master-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+#input-custom-filter{flex:1;min-width:180px;max-width:360px}
+.master-pages{display:flex;align-items:center;gap:6px}
+.master-pages select{width:72px}
+#page-prev,#page-next{padding:0 10px}
+.master-layout{display:flex;align-items:flex-start;gap:16px}
+.master-tree{
+	flex:0 0 280px;
+	position:sticky;
+	top:0;
+	max-height:calc(100vh - 150px);
+	overflow:auto;
+	padding:4px 0;
+	border:1px solid var(--line);
+	border-radius:6px;
+	background:var(--surface);
+	font-size:12px;
+}
+.tree-node{display:flex;align-items:center;padding:3px 8px 3px 6px;cursor:pointer;white-space:nowrap}
+.tree-node:hover{background:rgb(60 211 252 / .08)}
+.tree-node.selected{background:rgb(60 211 252 / .18);color:#d4f5fe}
+.tree-toggle{flex:0 0 16px;color:var(--sky);text-align:center}
+.tree-label{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
+.tree-count{margin-left:8px;color:var(--dim);font-size:11px;font-variant-numeric:tabular-nums}
+.master-results{flex:1 1 auto;min-width:0}
+.master-path{margin-bottom:6px;color:var(--tan);overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse}
+tr{height:36px;border-bottom:1px solid rgb(226 222 211 / .08)}
+tr:last-child{border-bottom:none}
+tr:hover{background:rgb(60 211 252 / .05)}
+td{padding:3px 6px}
+td:first-child{overflow-wrap:anywhere;font:12px/1.4 Consolas,ui-monospace,monospace}
+td:last-child{width:230px}
+
+/* ---- opening a file: the drop zone made by savegame-editor.js ---- */
+#dragzone{
+	flex:1;
+	position:relative;
+	margin:20px;
+	padding:0 20px 20px;
+	border:2px dashed rgb(60 211 252 / .35);
+	border-radius:10px;
+	color:var(--muted);
+	text-align:center;
+	transition:border-color .2s, background-color .2s;
+}
+.dragging-files #dragzone{border-color:var(--sky);background:rgb(60 211 252 / .08);color:var(--sky-soft)}
+#dragzone-message{margin:max(40px, calc(50vh - 150px)) 0 28px;font-size:15px;line-height:2.6}
+#dragzone-message button{vertical-align:middle;margin-right:6px;height:40px;padding:0 20px;border-color:rgb(60 211 252 / .5);background:rgb(10 47 69 / .8);color:#d4f5fe;font-size:15px}
+#dragzone-message button:hover{border-color:var(--sky);box-shadow:0 0 10px var(--glow)}
+#demo{border-color:transparent;background:none;color:var(--muted)}
+#demo u{color:var(--sky);text-underline-offset:3px}
+#demo:hover{background:rgb(255 255 255 / .05);box-shadow:none}
+
+#credits{order:10;flex:none;padding:5px 16px;border-top:1px solid var(--line);color:var(--dim);font-size:11px;text-align:right}
+
+/* ---- MarcDialogs ---- */
+.dialog-overlay,.dialog{visibility:hidden;opacity:0}
+.dialog-overlay.active,.dialog.active{visibility:visible;opacity:1;transition-delay:0s}
+.dialog-overlay{transition:visibility 0s .2s, opacity .2s;background:rgb(0 0 0 / .6)}
+.dialog{
+	position:absolute;top:0;left:0;
+	min-width:320px;
+	max-width:min(680px, 92%);
+	max-height:90%;
+	overflow:auto;
+	padding:18px 20px;
+	border:1px solid rgb(60 211 252 / .35);
+	border-radius:8px;
+	background:var(--bg);
+	box-shadow:0 20px 50px rgb(0 0 0 / .7);
+	line-height:1.7;
+	transform:translateY(-10px);
+	transition:visibility 0s .2s, opacity .2s ease-in, transform .2s ease-in;
+}
+.dialog.active{transform:translateY(0)}
+.buttons{display:flex;justify-content:center;gap:8px;margin-top:18px}
+
+/* combined modifiers (zelda-botw.modifiers.js) */
+#dialog-modifier-bits{width:min(980px, 94vw);max-width:none}
+.modifier-layout{display:grid;grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr);gap:20px;align-items:start}
+.modifier-heading{margin-bottom:8px;color:var(--tan);font-size:12px;letter-spacing:.06em}
+.modifier-preset-tools{display:flex;gap:8px;margin-bottom:8px}
+.modifier-preset-tools select{flex:none;width:150px}
+.modifier-preset-tools input{flex:1;width:0}
+.modifier-presets{height:min(420px, 50vh);overflow-y:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface);line-height:1.4}
+.modifier-preset-section{position:sticky;top:0;z-index:1;padding:5px 10px;border-bottom:1px solid var(--line);background:#101a27;color:var(--sky-soft);font-size:11.5px}
+.modifier-preset{
+	display:grid;
+	grid-template-columns:30px minmax(0, 1fr) auto auto;
+	column-gap:8px;
+	align-items:baseline;
+	padding:6px 10px;
+	border-bottom:1px solid rgb(226 222 211 / .06);
+	cursor:pointer;
+}
+.modifier-preset:hover{background:rgb(60 211 252 / .08)}
+.modifier-preset:focus-visible{outline:2px solid rgb(60 211 252 / .7);outline-offset:-2px}
+.modifier-preset.selected{background:rgb(60 211 252 / .18);box-shadow:inset 3px 0 0 var(--sky)}
+.preset-no{color:var(--dim);font:11px/1 Consolas,ui-monospace,monospace}
+.preset-name{color:#efe9dd}
+.preset-code{color:var(--muted);font:11px/1 Consolas,ui-monospace,monospace}
+.preset-value{min-width:44px;color:var(--sky-soft);font-variant-numeric:tabular-nums;text-align:right}
+.preset-desc{grid-column:2 / -1;color:var(--muted);font-size:11.5px}
+.modifier-preset-none{padding:30px 10px;color:var(--dim);text-align:center}
+#dialog-modifier-bits small{margin-left:4px;font-family:Consolas,ui-monospace,monospace}
+.modifier-bits{display:grid;gap:2px}
+.modifier-bit{display:flex;align-items:center;gap:8px}
+.modifier-star{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.modifier-hex-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+#dialog-modifier-bits input.modifier-hex{width:130px;font-family:Consolas,ui-monospace,monospace}
+.modifier-note{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+
+/* ---- MarcTooltips ---- */
+.tooltip{
+	max-width:260px;
+	padding:4px 8px;
+	border:1px solid rgb(60 211 252 / .3);
+	border-radius:4px;
+	background:var(--bg);
+	box-shadow:0 6px 16px rgb(0 0 0 / .4);
+	color:#efe9dd;
+	font-size:11.5px;
+	line-height:1.4;
+	pointer-events:none;
+	visibility:hidden;
+	opacity:0;
+	z-index:8000;
+	transition:visibility 0s .2s, opacity .2s;
+}
+.tooltip.visible{visibility:visible;opacity:1;transition-delay:0s}
+.tooltip.position-up{margin-bottom:6px}
+.tooltip.position-down{margin-top:6px}
+.tooltip.position-left{margin-right:6px}
+.tooltip.position-right{margin-left:6px}
+/* the sections show their names: their tooltips are for the icon-only bar of narrow screens */
+.tooltip.dark{display:none}
+
+/* ---- narrow dialogs ---- */
+@media (max-width:900px){
+	.home-grid{grid-template-columns:minmax(0, 1fr)}
+	.master-layout{flex-direction:column;align-items:stretch}
+	.master-tree{position:static;flex:none;max-height:220px}
+	.modifier-layout{grid-template-columns:minmax(0, 1fr)}
+	.modifier-presets{height:220px}
+}
+@media (max-width:720px){
+	.editor-nav{width:auto;padding:8px 6px}
+	.tab-button{padding:0 7px}
+	.tab-button span{display:none}
+	.tooltip.dark{display:block}
+	.editor-main{padding:12px 12px 0}
+	#add-item-button{margin:0 -12px}
+	.toolbar-inner{padding:8px 12px}
+	.file-name{display:none}
+	.item-list,.item-list-wide,.horse-grid{grid-template-columns:minmax(0, 1fr)}
+	.row-items{flex-wrap:wrap}
+	.row-items .c3{order:5;width:100%;padding-left:52px}
+	.field{flex-wrap:wrap}
+	.field > input[type=text],.field > select{width:130px}
+}

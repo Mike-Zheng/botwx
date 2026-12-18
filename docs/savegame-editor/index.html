@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<!--
+		BotW savegame editor by Marc Robledo (MIT, see LICENSE), laid out again for the "Advanced save editing"
+		dialog of Sheikah+ (js/panels/saveEditor.js shows this page in an iframe).
+		The scripts look their elements up by id: every id and onclick of the original page is kept.
+
+		This folder holds the code of the editor. Its game data (item names, flag names, coordinates, item
+		icons, the example savegame) is with the other assets of the app, in ../assets: the data in
+		data/savegame (BOTW_GAME_FILES below), the pictures in img/icons and the catalog of the map.
+	-->
+	<title>Savegame Editor &ndash; The legend of Zelda: Breath of the wild</title>
+	<meta http-equiv="content-Type" content="text/html; charset=UTF-8"/>
+	<!-- shown inside the app (js/panels/saveEditor.js), not a page of its own for search engines -->
+	<meta name="robots" content="noindex"/>
+	<!--
+		Some servers answer "savegame-editor/index.html" at the address of the folder without its final slash:
+		the files named below would then be looked for one folder up. Say where the folder is.
+	-->
+	<script type="text/javascript">
+		if(!/(\/|\/index|\.html?)$/.test(location.pathname)){
+			var folder=document.createElement('base');
+			folder.href=location.pathname+'/';
+			document.head.appendChild(folder);
+		}
+	</script>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<link rel="preconnect" href="https://fonts.googleapis.com"/>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+	<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet"/>
+	<link type="text/css" rel="stylesheet" href="./editor.css" media="all"/>
+	<!-- where the game assets are, from this page (BOTW_ASSETS), and the data of the editor among them: the
+	     scripts build the URLs of what they fetch with these -->
+	<script type="text/javascript">var BOTW_ASSETS='../assets/', BOTW_GAME_FILES=BOTW_ASSETS+'data/savegame/';</script>
+	<script type="text/javascript" src="./zelda-botw.i18n.js"></script>
+	<script type="text/javascript" src="./savegame-editor.js"></script>
+	<script type="text/javascript" src="./zelda-botw.js"></script>
+	<script type="text/javascript" src="../assets/data/savegame/zelda-botw.data.js"></script>
+	<script type="text/javascript" src="../assets/data/savegame/zelda-botw.i18n.names.js"></script>
+	<script type="text/javascript" src="./zelda-botw.presets.js"></script>
+	<script type="text/javascript" src="./zelda-botw.modifiers.js"></script>
+	<script type="text/javascript" src="../assets/data/savegame/zelda-botw.locations.js"></script>
+	<script type="text/javascript" src="../assets/data/savegame/zelda-botw.icons.data.js"></script>
+	<script type="text/javascript" src="./zelda-botw.icons.js"></script>
+	<script type="text/javascript" src="./zelda-botw.master.js"></script>
+	<script type="text/javascript" src="../assets/data/savegame/zelda-botw.score.data.js"></script>
+	<script type="text/javascript" src="./zelda-botw.score.js"></script>
+</head>
+<body>
+
+<!-- TOP BAR: the open file and its actions -->
+<div id="toolbar" class="hidden">
+	<div class="toolbar-inner">
+		<span class="file-name" data-i18n-skip>game_data.sav</span>
+		<span id="span-version" class="file-version" data-i18n-skip></span>
+		<span class="toolbar-space"></span>
+		<button onclick="closeFileConfirm()">
+			<svg class="btn-icon" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+			Close file
+		</button>
+		<button class="colored blue" onclick="saveChanges()">
+			<svg class="btn-icon" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
+			Save changes
+		</button>
+	</div>
+</div>
+
+<!-- THE EDITOR: sections on the left, the selected one on the right -->
+<div id="the-editor" class="hidden">
+<div class="editor-layout">
+	<nav class="editor-nav">
+		<button id="tab-button-home" title="Home" class="tab-button active" onclick="showTab('home')"><i class="tab-icon home"></i><span>Home</span></button>
+		<button id="tab-button-weapons" title="Weapons" class="tab-button" onclick="showTab('weapons')"><i class="tab-icon weapons"></i><span>Weapons</span></button>
+		<button id="tab-button-bows" title="Bows" class="tab-button" onclick="showTab('bows')"><i class="tab-icon bows"></i><span>Bows</span></button>
+		<button id="tab-button-shields" title="Shields" class="tab-button" onclick="showTab('shields')"><i class="tab-icon shields"></i><span>Shields</span></button>
+		<button id="tab-button-clothes" title="Clothes" class="tab-button" onclick="showTab('clothes')"><i class="tab-icon clothes"></i><span>Clothes</span></button>
+		<button id="tab-button-materials" title="Materials" class="tab-button" onclick="showTab('materials')"><i class="tab-icon materials"></i><span>Materials</span></button>
+		<button id="tab-button-food" title="Food" class="tab-button" onclick="showTab('food')"><i class="tab-icon food"></i><span>Food</span></button>
+		<button id="tab-button-other" title="Other" class="tab-button" onclick="showTab('other')"><i class="tab-icon other"></i><span>Other</span></button>
+		<div class="nav-divider"></div>
+		<button id="tab-button-horses" title="Horses" class="tab-button" onclick="showTab('horses')"><i class="tab-icon horses"></i><span>Horses</span></button>
+		<button id="tab-button-master" title="Master editor" class="tab-button" onclick="showTab('master')"><i class="tab-icon master"></i><span>Master editor</span></button>
+	</nav>
+
+	<div class="editor-main">
+		<!-- DEBUG -->
+		<div id="debug"></div>
+
+		<!-- TAB: HOME -->
+		<div id="tab-home">
+			<div class="home-grid">
+				<section class="card">
+					<h3>Stats</h3>
+					<div class="field">
+						<label for="number-rupees">Rupees</label>
+						<input id="number-rupees" type="text" />
+					</div>
+					<div class="field">
+						<label for="number-mons">Mons</label>
+						<input id="number-mons" type="text" />
+					</div>
+					<div class="field">
+						<label for="select-max-hearts">Max. hearts</label>
+						<select id="select-max-hearts">
+							<option value="4">1</option>
+							<option value="8">2 hearts</option>
+							<option value="12">3 hearts</option>
+							<option value="16">4 hearts</option>
+							<option value="20">5 hearts</option>
+							<option value="24">6 hearts</option>
+							<option value="28">7 hearts</option>
+							<option value="32">8 hearts</option>
+							<option value="36">9 hearts</option>
+							<option value="40">10 hearts</option>
+							<option value="44">11 hearts</option>
+							<option value="48">12 hearts</option>
+							<option value="52">13 hearts</option>
+							<option value="56">14 hearts</option>
+							<option value="60">15 hearts</option>
+							<option value="64">16 hearts</option>
+							<option value="68">17 hearts</option>
+							<option value="72">18 hearts</option>
+							<option value="76">19 hearts</option>
+							<option value="80">20 hearts</option>
+							<option value="84">21 hearts</option>
+							<option value="88">22 hearts</option>
+							<option value="92">23 hearts</option>
+							<option value="96">24 hearts</option>
+							<option value="100">25 hearts</option>
+							<option value="104">26 hearts</option>
+							<option value="108">27 hearts</option>
+							<option value="112">28 hearts</option>
+							<option value="116">29 hearts</option>
+							<option value="120">30 hearts</option>
+						</select>
+					</div>
+					<div class="field">
+						<label for="select-max-stamina">Max. stamina</label>
+						<select id="select-max-stamina">
+							<option value="1148846080">1 wheel</option>
+							<option value="1150681088">1 wheel+1/5</option>
+							<option value="1152319488">1 wheel+2/5</option>
+							<option value="1153957888">1 wheel+3/5</option>
+							<option value="1155596288">1 wheel+4/5</option>
+							<option value="1157234688">2 wheels</option>
+							<option value="1158250496">2 wheels+1/5</option>
+							<option value="1159069696">2 wheels+2/5</option>
+							<option value="1159888896">2 wheels+3/5</option>
+							<option value="1160708096">2 wheels+4/5</option>
+							<option value="1161527296">3 wheels</option>
+						</select>
+					</div>
+					<div class="field">
+						<label for="number-relic-gerudo">Gerudo relic remaining uses</label>
+						<input id="number-relic-gerudo" type="text" />
+					</div>
+					<div class="field">
+						<label for="number-relic-goron">Goron relic remaining uses</label>
+						<input id="number-relic-goron" type="text" />
+					</div>
+					<div class="field">
+						<label for="number-relic-rito">Rito relic remaining uses</label>
+						<input id="number-relic-rito" type="text" />
+					</div>
+					<div class="field" id="row-motorcycle">
+						<label for="checkbox-motorcycle">Motorcycle</label>
+						<input id="checkbox-motorcycle" type="checkbox" value="1" />
+					</div>
+					<div class="field">
+						<label for="number-playtime">Playtime</label>
+						<input type="text" id="number-playtime" class="text-right" disabled />
+					</div>
+					<div class="field">
+						<span class="field-label">Scale score</span>
+						<span class="field-value">
+							<span id="span-scale-score"></span>
+							<a target="_blank" rel="noopener" href="https://www.reddit.com/r/Breath_of_the_Wild/comments/8fchiq/about_difficulty_scaling_for_enemies_and_weapons/" class="external-link-help help">?</a>
+						</span>
+					</div>
+				</section>
+
+				<div class="home-column">
+					<!-- Coordinates (Requires a memory editor) -->
+					<section class="card">
+						<h3>Coordinates</h3>
+						<div class="field field-stacked">
+							<label for="float-pos-x">Current Link coordinates (XYZ)</label>
+							<div class="field-group">
+								<input id="float-pos-x" onchange="guessMainFieldGrid()" type="text" />
+								<input id="float-pos-y" onchange="guessMainFieldGrid()" type="text" />
+								<input id="float-pos-z" onchange="guessMainFieldGrid()" type="text" />
+							</div>
+						</div>
+						<div class="field field-stacked">
+							<label for="select-pos-maptype">Map</label>
+							<div class="field-group">
+								<select id="select-pos-maptype"></select>
+								<select id="select-pos-map"></select>
+							</div>
+						</div>
+					</section>
+
+					<section class="card">
+						<h3>Map Pins</h3>
+						<div class="field">
+							<label for="number-map-pins">Map Pins</label>
+							<span class="field-actions">
+								<input type="text" id="number-map-pins" class="count" disabled />
+								<button onclick="clearMapPins()">Clear</button>
+							</span>
+						</div>
+						<div class="field">
+							<label for="number-map-pins-to-add">Pins to add per click (1-100, nearest first)</label>
+							<input type="text" id="number-map-pins-to-add" class="count" value="100" />
+						</div>
+					</section>
+				</div>
+
+				<!-- COMPLETIONISM -->
+				<section class="card card-wide">
+					<h3>Completionism</h3>
+					<div class="field">
+						<span class="field-label"><img src="../assets/img/icons/map/korok.png" class="botw-tool-icon" alt=""/> <label for="number-koroks">Korok seeds</label></span>
+						<span class="field-actions">
+							<input type="text" id="number-koroks" class="count" disabled />
+							<button onclick="unlockKoroks()">Get all</button>
+							<button onclick="addKoroksToMap()">Add pins to Map</button>
+						</span>
+					</div>
+					<div class="field">
+						<span class="field-label"><img src="../assets/img/catalog/1s.webp" class="botw-tool-icon round" alt=""/> <label for="number-defeated-hinox">Defeated Hinox</label></span>
+						<span class="field-actions">
+							<input type="text" id="number-defeated-hinox" class="count" disabled />
+							<button onclick="defeatAllHinox()">Defeat all</button>
+							<button onclick="addHinoxToMap()">Add pins to Map</button>
+						</span>
+					</div>
+					<div class="field">
+						<span class="field-label"><img src="../assets/img/catalog/1j.webp" class="botw-tool-icon round" alt=""/> <label for="number-defeated-talus">Defeated Talus</label></span>
+						<span class="field-actions">
+							<input type="text" id="number-defeated-talus" class="count" disabled />
+							<button onclick="defeatAllTalus()">Defeat all</button>
+							<button onclick="addTalusToMap()">Add pins to Map</button>
+						</span>
+					</div>
+					<div class="field">
+						<span class="field-label"><img src="../assets/img/catalog/1w.webp" class="botw-tool-icon round" alt=""/> <label for="number-defeated-molduga">Defeated Molduga</label></span>
+						<span class="field-actions">
+							<input type="text" id="number-defeated-molduga" class="count" disabled />
+							<button onclick="defeatAllMolduga()">Defeat all</button>
+							<button onclick="addMoldugaToMap()">Add pins to Map</button>
+						</span>
+					</div>
+					<div class="field">
+						<span class="field-label"><img src="../assets/img/icons/map/village.svg" class="botw-tool-icon" alt=""/> <span>Visited locations</span></span>
+						<span class="field-actions">
+							<button onclick="visitAllLocations()">Visit all</button>
+							<button onclick="addLocationsToMap()">Add pins to Map</button>
+						</span>
+					</div>
+					<div class="field">
+						<span class="field-label"><span class="botw-tool-icon"></span> <span>Hyrule Compendium</span></span>
+						<span class="field-actions">
+							<button onclick="setCompendiumToStock()">Set to stock</button>
+						</span>
+					</div>
+				</section>
+			</div>
+		</div>
+
+		<!-- TAB: WEAPONS -->
+		<div id="tab-weapons">
+			<h3>Weapons</h3><div id="container-weapons" class="item-list item-list-wide"></div>
+		</div>
+
+		<!-- TAB: BOWS -->
+		<div id="tab-bows">
+			<h3>Bows</h3><div id="container-bows" class="item-list item-list-wide"></div>
+		</div>
+
+		<!-- TAB: SHIELDS -->
+		<div id="tab-shields">
+			<h3>Shields</h3><div id="container-shields" class="item-list item-list-wide"></div>
+		</div>
+
+		<!-- TAB: CLOTHES -->
+		<div id="tab-clothes">
+			<h3>Clothes</h3><div id="container-clothes" class="item-list"></div>
+		</div>
+
+		<!-- TAB: MATERIALS -->
+		<div id="tab-materials">
+			<h3>Materials</h3><div id="container-materials" class="item-list"></div>
+		</div>
+
+		<!-- TAB: FOOD -->
+		<div id="tab-food">
+			<h3>Food</h3><div id="container-food" class="item-list"></div>
+		</div>
+
+		<!-- TAB: OTHER -->
+		<div id="tab-other">
+			<h3>Other</h3><div id="container-other" class="item-list"></div>
+		</div>
+
+		<!-- ADD ITEM BUTTON -->
+		<div id="add-item-button">
+			<button onclick="SavegameEditor.addItem()">
+				<svg class="btn-icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+				Add item
+			</button>
+		</div>
+
+		<!-- TAB: HORSES -->
+		<div id="tab-horses">
+			<h3>Horses</h3>
+			<div class="horse-grid">
+				<section class="card horse-card">
+					<h4><img id="img-horse0" class="botw-tool-icon round horse-portrait" alt=""/> <span>Horse #1</span></h4>
+					<div class="horse-fields" id="row-horse0">
+						<select id="select-horse0-type"></select>
+						<input type="text" id="input-horse0-name" />
+						<select id="select-horse0-saddles"></select>
+						<select id="select-horse0-reins"></select>
+					</div>
+				</section>
+				<section class="card horse-card">
+					<h4><img id="img-horse1" class="botw-tool-icon round horse-portrait" alt=""/> <span>Horse #2</span></h4>
+					<div class="horse-fields" id="row-horse1">
+						<select id="select-horse1-type"></select>
+						<input type="text" id="input-horse1-name" />
+						<select id="select-horse1-saddles"></select>
+						<select id="select-horse1-reins"></select>
+					</div>
+				</section>
+				<section class="card horse-card">
+					<h4><img id="img-horse2" class="botw-tool-icon round horse-portrait" alt=""/> <span>Horse #3</span></h4>
+					<div class="horse-fields" id="row-horse2">
+						<select id="select-horse2-type"></select>
+						<input type="text" id="input-horse2-name" />
+						<select id="select-horse2-saddles"></select>
+						<select id="select-horse2-reins"></select>
+					</div>
+				</section>
+				<section class="card horse-card">
+					<h4><img id="img-horse3" class="botw-tool-icon round horse-portrait" alt=""/> <span>Horse #4</span></h4>
+					<div class="horse-fields" id="row-horse3">
+						<select id="select-horse3-type"></select>
+						<input type="text" id="input-horse3-name" />
+						<select id="select-horse3-saddles"></select>
+						<select id="select-horse3-reins"></select>
+					</div>
+				</section>
+				<section class="card horse-card">
+					<h4><img id="img-horse4" class="botw-tool-icon round horse-portrait" alt=""/> <span>Horse #5</span></h4>
+					<div class="horse-fields" id="row-horse4">
+						<select id="select-horse4-type"></select>
+						<input type="text" id="input-horse4-name" />
+						<select id="select-horse4-saddles"></select>
+						<select id="select-horse4-reins"></select>
+					</div>
+				</section>
+				<section class="card horse-card">
+					<h4><img id="img-horse5" class="botw-tool-icon round horse-portrait" alt=""/> <span>Untammed horse</span></h4>
+					<div class="horse-fields" id="row-horse5">
+						<select id="select-horse5-type"></select>
+					</div>
+				</section>
+			</div>
+			<section class="card">
+				<div class="field field-stacked">
+					<label for="float-pos-x-horse">Current horse coordinates (XYZ)</label>
+					<div class="field-group">
+						<input id="float-pos-x-horse" type="text" />
+						<input id="float-pos-y-horse" type="text" />
+						<input id="float-pos-z-horse" type="text" />
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<!-- TAB: MASTER EDITOR -->
+		<div id="tab-master">
+			<div id="master-editor-loading" class="text-center">Master editor is loading...</div>
+			<div id="master-editor-hidden" class="hidden">
+				<div class="master-toolbar">
+					<input id="input-custom-filter" type="text" placeholder="Search hash keys" oninput="BOTWMasterEditor.search()" />
+					<span class="master-pages">
+						<label for="select-page">Page:</label>
+						<button id="page-prev" onclick="BOTWMasterEditor.prevPage()">&laquo;</button>
+						<select id="select-page" class="small" onchange="BOTWMasterEditor.setPage(this.selectedIndex)"></select>
+						<button id="page-next" onclick="BOTWMasterEditor.nextPage()">&raquo;</button>
+					</span>
+				</div>
+				<div class="master-layout">
+					<div id="master-tree" class="master-tree"></div>
+					<div class="master-results">
+						<div id="master-path" class="master-path" data-i18n-skip></div>
+						<table id="table"></table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</div>
+
+<div id="credits" data-i18n-skip>
+	Savegame editor by <a href="https://www.marcrobledo.com/" target="_blank" rel="noopener">Marc Robledo</a>
+	&middot; <a href="https://github.com/marcrobledo/savegame-editors/tree/master/zelda-botw" target="_blank" rel="noopener">GitHub</a>
+</div>
+
+</body>
+</html>

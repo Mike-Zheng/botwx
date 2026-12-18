@@ -1,0 +1,564 @@
+/* The look of the interface. This file is Tailwind CSS: it is compiled in the browser by
+   @tailwindcss/browser (see index.html), so there is no build step. Plain CSS for the map and its
+   markers is in map.css. Paths are relative to the page, as this text ends up in a <style> element. */
+
+@import "tailwindcss";
+
+/* Theme elements of the zelda-hyrule-ui kit (see THIRD_PARTY_NOTICES.md; the files are in
+   assets/img/theme, the font in assets/fonts). Latin only: CJK falls back. */
+@font-face {
+  font-family: 'Hylia Serif';
+  src: url('assets/fonts/HyliaSerif.ttf') format('truetype');
+  font-display: swap;
+}
+
+@theme {
+  /* Chiron GoRound TC is loaded from Google Fonts in index.html. */
+  --font-sans: "Chiron GoRound TC", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --font-game: Calamity, "Chiron GoRound TC", sans-serif;
+  --font-title: "Hylia Serif", "Chiron GoRound TC", serif;
+
+  /* Sheikah blue takes the place of Tailwind's sky, so every sky-* utility follows the theme. */
+  --color-sky-50: #ecfbff;
+  --color-sky-100: #d4f5fe;
+  --color-sky-200: #aeedfd;
+  --color-sky-300: #7de3fd;
+  --color-sky-400: #3cd3fc;
+  --color-sky-500: #16b7e3;
+  --color-sky-600: #0a8dd7;
+  --color-sky-700: #0b6fa8;
+  --color-sky-800: #0e5a85;
+  --color-sky-900: #114b6c;
+  --color-sky-950: #0a2f45;
+
+  /* Warm greys around the kit's text colour #E9E1D1 instead of the cold zinc. */
+  --color-zinc-50: #f6f2ea;
+  --color-zinc-100: #efe9dd;
+  --color-zinc-200: #e9e1d1;
+  --color-zinc-300: #d4ccbc;
+  --color-zinc-400: #ada593;
+  --color-zinc-500: #857e70;
+  --color-zinc-600: #5f594f;
+  --color-zinc-700: #47423b;
+  --color-zinc-800: #2f2c27;
+  --color-zinc-900: #1f1d1a;
+  --color-zinc-950: #12110f;
+  --color-white: #fbf8f1;
+
+  /* Panels float over the map: a dark Sheikah-slate surface. */
+  --color-panel: rgb(8 14 24 / 0.86);
+  --color-panel-solid: #0b121c;
+  --color-line: rgb(226 222 211 / 0.12);
+  --color-line-strong: rgb(226 222 211 / 0.26);
+  --color-accent: #3cd3fc;
+  --color-accent-strong: #0a8dd7;
+  --color-tan: #e2ded3;
+  --color-sheikah: #3cd3fc;
+  --color-sheikah-glow: #4fc0ff;
+  --color-golden: #fcc413;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html, body, #app {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-black font-sans text-[13px] leading-normal text-zinc-200 antialiased;
+  }
+
+  a {
+    @apply text-sky-400 hover:text-sky-300;
+  }
+
+  code {
+    @apply rounded bg-white/5 px-1 font-mono text-[11.5px] text-amber-300;
+  }
+
+  hr {
+    @apply my-3 border-line;
+  }
+
+  pre {
+    @apply font-mono text-[11.5px] leading-snug whitespace-pre-wrap break-words;
+  }
+
+  details > summary {
+    @apply cursor-pointer select-none text-zinc-300 hover:text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-white/15 hover:bg-white/25;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .ui-btn {
+    @apply inline-flex h-7 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-transparent px-2.5
+      text-xs font-medium whitespace-nowrap transition-colors select-none
+      focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-400/70
+      disabled:pointer-events-none disabled:opacity-40;
+  }
+  .ui-btn-primary {
+    @apply border-sky-400/50 bg-sky-950/80 text-sky-100 hover:border-sky-400 hover:shadow-[0_0_8px_var(--color-sheikah-glow)]
+      active:bg-sky-900;
+  }
+  /* The kit's two-layer border: a dark fill and a thin inset tan line. */
+  .ui-btn-secondary {
+    @apply relative rounded bg-black/40 text-zinc-100 hover:bg-black/55
+      hover:shadow-[inset_0_0_6px_1px_rgb(246_231_152/0.18),0_0_8px_rgb(227_227_200/0.25)];
+  }
+  .ui-btn-secondary::after {
+    @apply pointer-events-none absolute inset-[2px] rounded-[2px] border border-tan/30 transition-colors content-[''];
+  }
+  .ui-btn-secondary:hover::after {
+    @apply border-tan/70;
+  }
+  .ui-btn-ghost {
+    @apply px-1.5 text-sky-400 hover:bg-white/5 hover:text-sky-300;
+  }
+  .ui-btn-danger {
+    @apply border-red-400/30 bg-red-500/10 text-red-300 hover:bg-red-500/20;
+  }
+  .ui-btn-block {
+    @apply flex w-full;
+  }
+  .ui-icon-btn {
+    @apply inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-zinc-400 transition-colors
+      hover:bg-sky-400/10 hover:text-sky-200 focus-visible:outline-2 focus-visible:outline-sky-400/70;
+  }
+
+  /* Icons (js/ui/icons.js): 1em square, so text-* utilities size them. */
+  .ui-icon {
+    @apply inline-block size-[1em] shrink-0 align-[-0.125em];
+  }
+
+  /* Form controls */
+  .ui-input, .ui-select {
+    @apply h-7 w-full min-w-0 rounded-md border border-line-strong bg-black/35 px-2 text-xs text-zinc-100 transition-colors
+      placeholder:text-zinc-500 hover:border-white/25
+      focus:border-sky-400/70 focus:ring-2 focus:ring-sky-400/20 focus:outline-none;
+  }
+  .ui-input-lg {
+    @apply h-8 text-[13px];
+  }
+  /* Phones zoom into a focused field whose text is under 16px. */
+  @media (pointer: coarse) {
+    .ui-input, .ui-select {
+      @apply h-8 text-[16px];
+    }
+  }
+  .ui-select {
+    @apply cursor-pointer appearance-none pr-7;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a1a1aa' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' d='m4 6 4 4 4-4'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.4rem center;
+    background-size: 14px;
+  }
+  .ui-select option {
+    @apply bg-panel-solid text-zinc-100;
+  }
+
+  .ui-check, .ui-radio {
+    @apply size-3.5 shrink-0 cursor-pointer accent-sky-500;
+  }
+
+  /* A checkbox drawn as an on/off switch. */
+  .ui-switch {
+    @apply relative h-4 w-7 shrink-0 cursor-pointer appearance-none rounded-full bg-white/15 transition-colors
+      checked:bg-sky-500 hover:bg-white/25 checked:hover:bg-sky-400
+      focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-400/70;
+  }
+  .ui-switch::before {
+    @apply absolute top-0.5 left-0.5 size-3 rounded-full bg-white shadow transition-transform content-[''];
+  }
+  .ui-switch:checked::before {
+    @apply translate-x-3;
+  }
+
+  /* A choice of a few options, as joined buttons; the chosen one has the class active. */
+  .ui-segmented {
+    @apply flex gap-0.5 rounded-md border border-line bg-black/30 p-0.5;
+  }
+  .ui-segmented > button {
+    @apply flex h-6 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded px-2 text-xs font-medium whitespace-nowrap
+      text-zinc-400 transition-colors hover:text-zinc-200;
+  }
+  .ui-segmented > button.active {
+    @apply bg-sky-400/18 text-sky-100;
+  }
+
+  /* A row with a control and its label. */
+  .ui-option {
+    @apply flex cursor-pointer items-center gap-2 py-1 text-xs text-zinc-200 hover:text-white;
+  }
+
+  /* Text */
+  .ui-pane-title {
+    @apply text-sm font-semibold text-zinc-50;
+  }
+  .ui-section-title {
+    @apply mt-3 mb-1 flex items-center gap-1.5 font-title text-[12px] font-normal tracking-wider text-tan/80 uppercase;
+  }
+  .ui-section-title::before {
+    @apply h-[9px] w-[11px] shrink-0 bg-sky-400/80 content-[''];
+    -webkit-mask: url('assets/img/theme/text-divider-ornament.svg') no-repeat center / contain;
+    mask: url('assets/img/theme/text-divider-ornament.svg') no-repeat center / contain;
+  }
+  .ui-help {
+    @apply text-[11.5px] leading-snug text-zinc-400;
+  }
+  .ui-help a {
+    @apply text-sky-400;
+  }
+  /* The (?) of a note shown as a tooltip (infoTip). */
+  .ui-info {
+    @apply inline-flex size-4 shrink-0 cursor-help items-center justify-center rounded-full align-[-3px] text-[13px] text-zinc-500
+      transition-colors hover:text-sky-300 focus-visible:text-sky-300 focus-visible:outline-none;
+  }
+
+  .ui-card {
+    @apply rounded border border-line bg-black/25;
+  }
+  .ui-card-head {
+    @apply flex items-center gap-2 border-b border-line px-2 py-1 font-title text-[13px] text-tan;
+  }
+  /* Label / value rows in a card (a <dl> of <div><dt><dd>). */
+  .ui-kv > div {
+    @apply flex items-baseline gap-2.5 px-2 py-1;
+  }
+  .ui-kv > div + div {
+    @apply border-t border-line/60;
+  }
+  .ui-kv dt {
+    @apply w-24 shrink-0 text-[11.5px] text-zinc-400;
+  }
+  .ui-kv dd {
+    @apply min-w-0 flex-1 leading-relaxed text-zinc-100;
+  }
+
+  /* Recipes card: a name that shows its objects on the map. */
+  .cook-link {
+    @apply inline cursor-pointer text-left text-zinc-100 underline decoration-sky-400/70 decoration-1 underline-offset-[3px]
+      transition-colors hover:text-sky-200 hover:decoration-sky-300 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-sky-400;
+  }
+  .cook-link-active {
+    @apply font-medium decoration-2;
+  }
+  .cook-thumb {
+    @apply mr-1 inline-block size-[18px] rounded-sm bg-black/30 object-cover align-[-4px];
+  }
+  .cook-badge {
+    @apply inline-flex h-[18px] items-center rounded border px-1.5 text-[10.5px] leading-none font-medium whitespace-nowrap;
+  }
+  .cook-chip {
+    @apply h-6 shrink-0 cursor-pointer rounded-md px-2 text-[11.5px] font-medium text-zinc-400 transition-colors
+      hover:bg-white/6 hover:text-zinc-200;
+  }
+  .cook-chip-active {
+    @apply bg-sky-400/15 text-sky-100;
+  }
+  .cook-table {
+    @apply w-full border-collapse overflow-hidden rounded border border-line bg-black/25 text-left;
+  }
+  .cook-table th {
+    @apply border-b border-line px-2 py-1.5 text-[11px] font-medium text-zinc-400;
+  }
+  .cook-table td {
+    @apply border-b border-line/60 px-2 py-1.5 align-middle;
+  }
+  .cook-table tr:last-child td {
+    @apply border-b-0;
+  }
+
+  /* Armor card: icons cut out of the sprite sheets in assets/img/armor. */
+  .armor-icon {
+    @apply inline-block rounded bg-black/30;
+  }
+  .armor-effect {
+    @apply inline-block shrink-0 rounded-sm bg-black;
+  }
+  .armor-effect-btn {
+    @apply inline-flex size-6 cursor-pointer items-center justify-center rounded-md border border-line bg-black/25 transition
+      hover:border-tan/40 hover:bg-white/6;
+  }
+  .armor-effect-btn.active {
+    @apply border-sky-400/70 bg-sky-400/15 shadow-[0_0_6px_rgb(79_192_255/0.45)];
+  }
+  .armor-effect-btn.dim {
+    @apply opacity-45 hover:opacity-100;
+  }
+  .armor-upgrades {
+    @apply w-full border-collapse text-left;
+  }
+  .armor-upgrades th {
+    @apply w-14 py-1 pl-2.5 align-top text-[10.5px] font-normal tracking-tight whitespace-nowrap;
+  }
+  .armor-upgrades td {
+    @apply px-1.5 py-1 align-top last:pr-2.5;
+  }
+  .armor-upgrades tr + tr {
+    @apply border-t border-line/40;
+  }
+
+  /* Weapons card: item icons (transparent backgrounds) and bonus icons. */
+  .weapon-icon {
+    @apply inline-block size-9 shrink-0 rounded bg-black/30 object-contain p-0.5;
+  }
+  .weapon-thumb {
+    @apply inline-block size-5 shrink-0 rounded-sm bg-black/30 object-contain;
+  }
+  .weapon-bonus {
+    @apply flex size-[18px] shrink-0 items-center justify-center rounded-sm bg-black/40 text-[11px] text-sky-200;
+  }
+  .weapon-bonus-greater {
+    @apply text-amber-300;
+  }
+
+  /* amiibo card: figure pictures (transparent backgrounds), item thumbnails and drop rates. */
+  .amiibo-figure {
+    @apply flex aspect-square cursor-pointer items-center justify-center overflow-hidden rounded-md border border-line
+      bg-black/30 p-0.5 transition-[box-shadow,border-color] hover:border-sky-300/70;
+  }
+  .amiibo-figure-active {
+    @apply border-sky-300 ring-2 ring-sky-400/70;
+  }
+  .amiibo-thumb {
+    @apply inline-block size-5 shrink-0 rounded-sm bg-black/30 object-cover;
+  }
+  .amiibo-bar {
+    @apply relative h-1.5 w-14 shrink-0 overflow-hidden rounded-full bg-white/8;
+  }
+  .amiibo-bar > span {
+    @apply absolute inset-y-0 left-0 rounded-full bg-sky-400/70;
+  }
+
+  /* Dropdown menus (js/ui/dropdown.js): fixed on <body>, positioned by the script. */
+  .ui-menu {
+    @apply fixed z-[1100] min-w-44 overflow-y-auto rounded-md border border-sky-400/30 bg-panel-solid p-1
+      text-xs shadow-xl shadow-black/60;
+  }
+  .ui-menu-item {
+    @apply block w-full cursor-pointer rounded px-2.5 py-1.5 text-left text-zinc-200 hover:bg-sky-400/10 hover:text-sky-100
+      focus-visible:bg-sky-400/10 focus-visible:outline-none;
+  }
+
+  /* Sheikah Slate panel: slate texture, faint scanlines, a lit top edge and the inset tan line. */
+  .hy-panel {
+    @apply relative border border-sky-400/25;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 1px, rgb(60 211 252 / 0.025) 1px 2px),
+      linear-gradient(var(--color-panel), var(--color-panel)),
+      url('assets/img/theme/sheikah-bg-dark.png') top left / 340px;
+  }
+  .hy-panel::before {
+    @apply pointer-events-none absolute inset-x-[12%] top-0 z-20 h-px bg-linear-to-r from-transparent via-sky-400 to-transparent
+      opacity-70 content-[''];
+  }
+  .hy-panel::after {
+    @apply pointer-events-none absolute inset-[3px] z-20 rounded-[inherit] border border-tan/15 content-[''];
+  }
+
+  /* Corner ornaments of a .hy-panel: <span class="hy-corner hy-corner-tl"> and so on. */
+  .hy-corner {
+    @apply pointer-events-none absolute z-20 size-3 bg-tan/55;
+    -webkit-mask: url('assets/img/theme/text-ornament-corner.svg') no-repeat center / contain;
+    mask: url('assets/img/theme/text-ornament-corner.svg') no-repeat center / contain;
+  }
+  .hy-corner-tl { @apply top-[3px] left-[3px]; }
+  .hy-corner-tr { @apply top-[3px] right-[3px] rotate-90; }
+  .hy-corner-br { @apply right-[3px] bottom-[3px] rotate-180; }
+  .hy-corner-bl { @apply bottom-[3px] left-[3px] -rotate-90; }
+
+  /* Selected / active: the Sheikah glow. */
+  .hy-glow {
+    @apply shadow-[0_0_8px_rgb(79_192_255/0.55)];
+  }
+
+  /* The Sheikah eye, drawn in the text colour. */
+  .hy-sheikah-eye {
+    @apply aspect-[380/350] bg-current;
+    -webkit-mask: url('assets/img/theme/sheikah-symbol.svg') no-repeat center / contain;
+    mask: url('assets/img/theme/sheikah-symbol.svg') no-repeat center / contain;
+  }
+}
+
+/* Details card */
+.location-title {
+  @apply text-sky-100;
+}
+.location-sub {
+  @apply mb-1.5 text-xs font-medium text-sky-300;
+}
+
+/* Tooltips (js/ui/tooltip.js). */
+.ui-tooltip {
+  @apply pointer-events-none fixed z-[10000] max-w-64 rounded border border-sky-400/30 bg-panel-solid px-2 py-1
+    text-[11.5px] leading-snug text-zinc-100 shadow-lg shadow-black/40;
+}
+
+/* An object as a block of facts (js/ui/objectInfo.js). */
+.search-result {
+  @apply mb-1.5 rounded-lg border border-line bg-white/[0.03] px-2.5 py-2 text-xs leading-relaxed text-zinc-300 transition-colors;
+}
+.search-result:not(.static) {
+  @apply cursor-pointer hover:border-line-strong hover:bg-white/[0.07];
+}
+.search-result .info-icon, .search-result-row .info-icon {
+  @apply mr-0.5 text-[12px] text-zinc-500;
+}
+.search-result-name {
+  @apply mb-0.5 text-[13px] font-medium text-zinc-50;
+}
+.search-result-life {
+  @apply inline-block pr-2 tabular-nums;
+}
+
+/* A search result inside a group: the group has the name, the row packs the rest onto as few lines as fits. */
+.search-result-row {
+  @apply flex cursor-pointer flex-wrap gap-x-3 gap-y-0.5 border-t border-line/50 px-2.5 py-1.5 text-xs leading-relaxed text-zinc-300
+    transition-colors first-of-type:border-t-0 hover:bg-white/[0.06];
+}
+.search-result-row > section:empty {
+  @apply hidden;
+}
+/* Drops and equipment are long lists: on a line of their own, after the short values. */
+.search-result-row .search-result-drop, .search-result-row .search-result-equip {
+  @apply order-1 basis-full;
+}
+
+/* ---- 100% checklist card (js/panels/completion.js) ---- */
+
+.completion-bar {
+  display: block;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.08);
+}
+.completion-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #38bdf8, #7dd3fc);
+  transition: width 0.2s ease-out;
+}
+
+.completion-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  height: 28px;
+  border: 1px solid var(--color-line, rgb(255 255 255 / 0.1));
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.25);
+  padding: 0 8px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: #d4d4d8;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.completion-tile:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+
+/* The progress of the category, as a line along the bottom of its tile. */
+.completion-tile-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #38bdf8;
+  transition: width 0.2s ease-out;
+}
+.completion-tile-bar.complete {
+  background: #6ee7b7;
+}
+
+.completion-tile-active {
+  border-color: rgb(60 211 252 / 0.6);
+  background: rgb(56 189 248 / 0.15);
+  color: #e0f2fe;
+}
+
+/* Rows of the list: lines between them, in one or two columns. */
+.completion-items > li + li {
+  border-top: 1px solid rgb(255 255 255 / 0.05);
+}
+
+/* Two columns once the card is wide enough (the @sm container query of the list). */
+@container (min-width: 24rem) {
+  .completion-items > li:nth-child(2) {
+    border-top: 0;
+  }
+}
+
+/* ---- Collection mode badge (js/panels/collectBadge.js) ---- */
+
+.collect-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0 6px;
+  font-size: 11px;
+  color: #a1a1aa;
+  transition: background-color 0.15s, color 0.15s;
+}
+.collect-filter-btn:hover {
+  color: #e4e4e7;
+}
+
+.collect-filter-active {
+  background: rgb(252 211 77 / 0.15);
+  color: #fde68a;
+}
+
+/* Legend: found is solid, still to find hollow, as the markers. */
+.collect-filter-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #7dd3fc;
+}
+
+.collect-filter-dot-todo {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px #7dd3fc;
+}
+
+/* Details cards of map markers (js/details). */
+/* The object itself, at the top of its card: plain facts, the title of the card already names it. */
+.obj-main-info {
+  @apply mb-0 border-0 bg-transparent p-0 text-xs;
+}
+.obj-main-info .search-result-name {
+  display: none;
+}
+/* Actor, position, scale... */
+.obj-data > section:not([class]) {
+  @apply font-mono text-[11.5px] break-all text-zinc-300;
+}
+.obj-params {
+  @apply max-h-80 overflow-auto rounded-md border border-line bg-black/30 p-2 text-zinc-300;
+}
