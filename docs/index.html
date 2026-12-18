@@ -107,9 +107,9 @@
       integrity="sha384-HuGc9011PwALH2DyQdFp8chJfaHf+eBRYKU/6sgak35LUQTIE6E3S+PCFL1y1b2L" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/leaflet-hotline@0.4.0/dist/leaflet.hotline.min.js"
       integrity="sha384-gdnax0otJ/CCgAgGlROZ9hwjxFtjIMr8FFnCHEwrpr4GHd+L0tVqjny3ZAxe4zkc" crossorigin="anonymous"></script>
-    <script defer src="vendor/leaflet-tilelayer-nogap.js"></script>
+    <script defer src="vendor/leaflet-tilelayer-nogap.js?v=3c426c71f2"></script>
 
-    <link rel="stylesheet" href="css/map.css">
+    <link rel="stylesheet" href="css/map.css?v=b779a5f6d4">
 
     <style>
       /* Until css/app.css is ready. */
@@ -124,7 +124,8 @@
       #boot { z-index: 20000; transition: opacity .2s ease; } /* Above the map and the app's highest layer (tooltips, z-index 10000). */
       #boot.boot-done { opacity: 0; pointer-events: none; }
     </style>
-    <link rel="stylesheet" href="css/app.css" data-app-css>
+    <link rel="stylesheet" href="css/app.css?v=b9c67e9862" data-app-css>
+    <script type="importmap">{"imports":{"./js/app/collect.js":"./js/app/collect.js?v=7eae89dfb0","./js/app/groups.js":"./js/app/groups.js?v=dc3284f77a","./js/app/mapapp.js":"./js/app/mapapp.js?v=1e2d07f0e3","./js/app/panes.js":"./js/app/panes.js?v=5a58ae2b98","./js/app/shell.js":"./js/app/shell.js?v=9ca6ea706f","./js/app/start.js":"./js/app/start.js?v=8ab3ebb551","./js/core/assets.js":"./js/core/assets.js?v=10dee9fbc0","./js/core/bus.js":"./js/core/bus.js?v=3f3c30b152","./js/core/datacodec.js":"./js/core/datacodec.js?v=3b0627a074","./js/core/html.js":"./js/core/html.js?v=115d75f5e5","./js/core/reactive.js":"./js/core/reactive.js?v=d4f3ca4546","./js/core/settings.js":"./js/core/settings.js?v=41cf9a7781","./js/core/styles.js":"./js/core/styles.js?v=f882ebba64","./js/core/util.js":"./js/core/util.js?v=00fd2a8f40","./js/data/amiibo.js":"./js/data/amiibo.js?v=97cd34f6d5","./js/data/armor.js":"./js/data/armor.js?v=2b424f6a9e","./js/data/cooking.js":"./js/data/cooking.js?v=91e52de2d7","./js/data/landmarks.js":"./js/data/landmarks.js?v=e8a6b7f6c7","./js/data/quests.js":"./js/data/quests.js?v=9d62a74d15","./js/data/searchpresets.js":"./js/data/searchpresets.js?v=3c46f00480","./js/data/truecompletion.js":"./js/data/truecompletion.js?v=89530198cc","./js/data/weapons.js":"./js/data/weapons.js?v=72da922c8f","./js/details/areas.js":"./js/details/areas.js?v=9c142d9050","./js/details/drawings.js":"./js/details/drawings.js?v=0d0fbb1548","./js/details/korokpuzzle.js":"./js/details/korokpuzzle.js?v=4cc04c2596","./js/details/object.js":"./js/details/object.js?v=bdc1e446a7","./js/details/place.js":"./js/details/place.js?v=15e41a138e","./js/details/rails.js":"./js/details/rails.js?v=85a9014123","./js/details/shoptable.js":"./js/details/shoptable.js?v=e7c7bd1340","./js/details/shrine.js":"./js/details/shrine.js?v=1e5a948052","./js/i18n/amiibo.js":"./js/i18n/amiibo.js?v=f2659ed0df","./js/i18n/armor.js":"./js/i18n/armor.js?v=ab182a1513","./js/i18n/cooking.js":"./js/i18n/cooking.js?v=ae74f5d92c","./js/i18n/en.js":"./js/i18n/en.js?v=9e4637f9c3","./js/i18n/index.js":"./js/i18n/index.js?v=08519d481b","./js/i18n/ja.js":"./js/i18n/ja.js?v=c2b767e76c","./js/i18n/labels.js":"./js/i18n/labels.js?v=ea4cbd2432","./js/i18n/weapons.js":"./js/i18n/weapons.js?v=46790373be","./js/i18n/zh-tw.js":"./js/i18n/zh-tw.js?v=8f5509790f","./js/main.js":"./js/main.js?v=708167745c","./js/map/cluster.js":"./js/map/cluster.js?v=4288bb1e99","./js/map/colors.js":"./js/map/colors.js?v=14bcefe376","./js/map/colorscale.js":"./js/map/colorscale.js?v=699152d3bd","./js/map/curves.js":"./js/map/curves.js?v=08f57639d5","./js/map/footprint.js":"./js/map/footprint.js?v=87a817dda6","./js/map/geo.js":"./js/map/geo.js?v=6bb8f61295","./js/map/hollowicon.js":"./js/map/hollowicon.js?v=1d09725e51","./js/map/imagedot.js":"./js/map/imagedot.js?v=e07d23ff57","./js/map/markers.js":"./js/map/markers.js?v=87d2d2442e","./js/map/searchgroups.js":"./js/map/searchgroups.js?v=8db8390864","./js/map/shapes.js":"./js/map/shapes.js?v=37001b9ac2","./js/map/view.js":"./js/map/view.js?v=bb6901c2ed","./js/panels/amiibo.js":"./js/panels/amiibo.js?v=4e4e6a602c","./js/panels/armor.js":"./js/panels/armor.js?v=af0628ed64","./js/panels/collectbadge.js":"./js/panels/collectbadge.js?v=6469e622d6","./js/panels/compendium.js":"./js/panels/compendium.js?v=a2c4a6c25c","./js/panels/completion.js":"./js/panels/completion.js?v=f15a94d34d","./js/panels/cooking.js":"./js/panels/cooking.js?v=7799446e31","./js/panels/cooking/link.js":"./js/panels/cooking/link.js?v=8adb76e8fa","./js/panels/filter.js":"./js/panels/filter.js?v=3c7dfb075b","./js/panels/layers.js":"./js/panels/layers.js?v=94a0c348c1","./js/panels/saveeditor.js":"./js/panels/saveeditor.js?v=4bf6b0240d","./js/panels/search.js":"./js/panels/search.js?v=ca9ecfd330","./js/panels/settings.js":"./js/panels/settings.js?v=817231eb33","./js/panels/tools.js":"./js/panels/tools.js?v=8fe5be0780","./js/panels/weapons.js":"./js/panels/weapons.js?v=aaf243c2a0","./js/services/amiibo.js":"./js/services/amiibo.js?v=a6b13f12ba","./js/services/armor.js":"./js/services/armor.js?v=059cbf1d76","./js/services/catalog.js":"./js/services/catalog.js?v=3215f3dd3e","./js/services/completion.js":"./js/services/completion.js?v=5757a9ff9e","./js/services/content.js":"./js/services/content.js?v=3859f750e4","./js/services/cooking.js":"./js/services/cooking.js?v=e45341bb2c","./js/services/levelscaling.js":"./js/services/levelscaling.js?v=57d60f6fec","./js/services/mapdata.js":"./js/services/mapdata.js?v=69f4ebcc36","./js/services/meta.js":"./js/services/meta.js?v=fd820ab25d","./js/services/msg.js":"./js/services/msg.js?v=a4e3b3e2a2","./js/services/objects.js":"./js/services/objects.js?v=1dcd1a21b7","./js/services/query.js":"./js/services/query.js?v=00edcde967","./js/services/savefile.js":"./js/services/savefile.js?v=e6aa6153be","./js/services/shops.js":"./js/services/shops.js?v=2f97a73cdd","./js/services/staticradar.js":"./js/services/staticradar.js?v=ce6b77c73e","./js/services/weapons.js":"./js/services/weapons.js?v=6eabde09ce","./js/splash.js":"./js/splash.js?v=ac8ac3147e","./js/ui/dropdown.js":"./js/ui/dropdown.js?v=9b9952181c","./js/ui/grouplink.js":"./js/ui/grouplink.js?v=1a6d5ec5f2","./js/ui/icons.js":"./js/ui/icons.js?v=a94671e5a0","./js/ui/objectinfo.js":"./js/ui/objectinfo.js?v=98ea8e847d","./js/ui/tooltip.js":"./js/ui/tooltip.js?v=a1a7b6d7ae","./js/ui/widgets.js":"./js/ui/widgets.js?v=32d001d0dc","./vendor/leaflet-tilelayer-nogap.js":"./vendor/leaflet-tilelayer-nogap.js?v=3c426c71f2","./vendor/lucide-icons.js":"./vendor/lucide-icons.js?v=8e49ba103a"}}</script>
   </head>
   <body>
     <div id="app"></div>
@@ -156,96 +157,96 @@
       </main>
     </noscript>
     <!-- The splash screen: a plain script, run right away, that draws it in #boot. -->
-    <script src="js/splash.js" fetchpriority="high"></script>
-    <link rel="modulepreload" href="js/main.js">
-    <link rel="modulepreload" href="js/core/styles.js">
-    <link rel="modulepreload" href="js/app/start.js">
-    <link rel="modulepreload" href="js/services/mapData.js">
-    <link rel="modulepreload" href="js/services/meta.js">
-    <link rel="modulepreload" href="js/services/msg.js">
-    <link rel="modulepreload" href="js/ui/tooltip.js">
-    <link rel="modulepreload" href="js/app/mapApp.js">
-    <link rel="modulepreload" href="js/app/shell.js">
-    <link rel="modulepreload" href="js/panels/search.js">
-    <link rel="modulepreload" href="js/panels/filter.js">
-    <link rel="modulepreload" href="js/panels/compendium.js">
-    <link rel="modulepreload" href="js/panels/cooking.js">
-    <link rel="modulepreload" href="js/panels/armor.js">
-    <link rel="modulepreload" href="js/panels/weapons.js">
-    <link rel="modulepreload" href="js/panels/amiibo.js">
-    <link rel="modulepreload" href="js/panels/completion.js">
-    <link rel="modulepreload" href="js/panels/collectBadge.js">
-    <link rel="modulepreload" href="js/panels/tools.js">
-    <link rel="modulepreload" href="js/panels/saveEditor.js">
-    <link rel="modulepreload" href="js/panels/settings.js">
-    <link rel="modulepreload" href="js/panels/layers.js">
-    <link rel="modulepreload" href="js/details/object.js">
-    <link rel="modulepreload" href="js/details/shrine.js">
-    <link rel="modulepreload" href="js/details/place.js">
-    <link rel="modulepreload" href="js/core/assets.js">
-    <link rel="modulepreload" href="js/services/StaticRadar.js">
-    <link rel="modulepreload" href="js/core/settings.js">
-    <link rel="modulepreload" href="js/i18n/index.js">
-    <link rel="modulepreload" href="js/core/bus.js">
-    <link rel="modulepreload" href="js/core/reactive.js">
-    <link rel="modulepreload" href="js/core/util.js">
-    <link rel="modulepreload" href="js/core/html.js">
-    <link rel="modulepreload" href="js/map/cluster.js">
-    <link rel="modulepreload" href="js/map/colors.js">
-    <link rel="modulepreload" href="js/map/geo.js">
-    <link rel="modulepreload" href="js/map/markers.js">
-    <link rel="modulepreload" href="js/map/searchGroups.js">
-    <link rel="modulepreload" href="js/map/shapes.js">
-    <link rel="modulepreload" href="js/map/view.js">
-    <link rel="modulepreload" href="js/services/content.js">
-    <link rel="modulepreload" href="js/ui/icons.js">
-    <link rel="modulepreload" href="js/app/groups.js">
-    <link rel="modulepreload" href="js/ui/widgets.js">
-    <link rel="modulepreload" href="js/app/panes.js">
-    <link rel="modulepreload" href="js/i18n/labels.js">
-    <link rel="modulepreload" href="js/services/objects.js">
-    <link rel="modulepreload" href="js/ui/objectInfo.js">
-    <link rel="modulepreload" href="js/data/landmarks.js">
-    <link rel="modulepreload" href="js/services/catalog.js">
-    <link rel="modulepreload" href="js/data/cooking.js">
-    <link rel="modulepreload" href="js/services/cooking.js">
-    <link rel="modulepreload" href="js/panels/cooking/link.js">
-    <link rel="modulepreload" href="js/data/armor.js">
-    <link rel="modulepreload" href="js/services/armor.js">
-    <link rel="modulepreload" href="js/ui/groupLink.js">
-    <link rel="modulepreload" href="js/data/amiibo.js">
-    <link rel="modulepreload" href="js/data/weapons.js">
-    <link rel="modulepreload" href="js/services/weapons.js">
-    <link rel="modulepreload" href="js/services/amiibo.js">
-    <link rel="modulepreload" href="js/services/completion.js">
-    <link rel="modulepreload" href="js/ui/dropdown.js">
-    <link rel="modulepreload" href="js/app/collect.js">
-    <link rel="modulepreload" href="js/data/searchPresets.js">
-    <link rel="modulepreload" href="js/services/shops.js">
-    <link rel="modulepreload" href="js/details/areas.js">
-    <link rel="modulepreload" href="js/details/drawings.js">
-    <link rel="modulepreload" href="js/details/korokPuzzle.js">
-    <link rel="modulepreload" href="js/details/rails.js">
-    <link rel="modulepreload" href="js/details/shopTable.js">
-    <link rel="modulepreload" href="js/core/dataCodec.js">
-    <link rel="modulepreload" href="js/services/query.js">
-    <link rel="modulepreload" href="js/i18n/amiibo.js">
-    <link rel="modulepreload" href="js/i18n/armor.js">
-    <link rel="modulepreload" href="js/i18n/cooking.js">
-    <link rel="modulepreload" href="js/i18n/weapons.js">
-    <link rel="modulepreload" href="js/i18n/en.js">
-    <link rel="modulepreload" href="js/i18n/ja.js">
-    <link rel="modulepreload" href="js/i18n/zh-TW.js">
-    <link rel="modulepreload" href="js/services/levelScaling.js">
-    <link rel="modulepreload" href="js/map/hollowIcon.js">
-    <link rel="modulepreload" href="js/map/imageDot.js">
-    <link rel="modulepreload" href="vendor/lucide-icons.js">
-    <link rel="modulepreload" href="js/data/quests.js">
-    <link rel="modulepreload" href="js/data/trueCompletion.js">
-    <link rel="modulepreload" href="js/services/savefile.js">
-    <link rel="modulepreload" href="js/map/footprint.js">
-    <link rel="modulepreload" href="js/map/curves.js">
-    <link rel="modulepreload" href="js/map/colorScale.js">
-    <script type="module" src="js/main.js"></script>
+    <script src="js/splash.js?v=ac8ac3147e" fetchpriority="high"></script>
+    <link rel="modulepreload" href="js/main.js?v=708167745c">
+    <link rel="modulepreload" href="js/core/styles.js?v=f882ebba64">
+    <link rel="modulepreload" href="js/app/start.js?v=8ab3ebb551">
+    <link rel="modulepreload" href="js/services/mapData.js?v=69f4ebcc36">
+    <link rel="modulepreload" href="js/services/meta.js?v=fd820ab25d">
+    <link rel="modulepreload" href="js/services/msg.js?v=a4e3b3e2a2">
+    <link rel="modulepreload" href="js/ui/tooltip.js?v=a1a7b6d7ae">
+    <link rel="modulepreload" href="js/app/mapApp.js?v=1e2d07f0e3">
+    <link rel="modulepreload" href="js/app/shell.js?v=9ca6ea706f">
+    <link rel="modulepreload" href="js/panels/search.js?v=ca9ecfd330">
+    <link rel="modulepreload" href="js/panels/filter.js?v=3c7dfb075b">
+    <link rel="modulepreload" href="js/panels/compendium.js?v=a2c4a6c25c">
+    <link rel="modulepreload" href="js/panels/cooking.js?v=7799446e31">
+    <link rel="modulepreload" href="js/panels/armor.js?v=af0628ed64">
+    <link rel="modulepreload" href="js/panels/weapons.js?v=aaf243c2a0">
+    <link rel="modulepreload" href="js/panels/amiibo.js?v=4e4e6a602c">
+    <link rel="modulepreload" href="js/panels/completion.js?v=f15a94d34d">
+    <link rel="modulepreload" href="js/panels/collectBadge.js?v=6469e622d6">
+    <link rel="modulepreload" href="js/panels/tools.js?v=8fe5be0780">
+    <link rel="modulepreload" href="js/panels/saveEditor.js?v=4bf6b0240d">
+    <link rel="modulepreload" href="js/panels/settings.js?v=817231eb33">
+    <link rel="modulepreload" href="js/panels/layers.js?v=94a0c348c1">
+    <link rel="modulepreload" href="js/details/object.js?v=bdc1e446a7">
+    <link rel="modulepreload" href="js/details/shrine.js?v=1e5a948052">
+    <link rel="modulepreload" href="js/details/place.js?v=15e41a138e">
+    <link rel="modulepreload" href="js/core/assets.js?v=10dee9fbc0">
+    <link rel="modulepreload" href="js/services/StaticRadar.js?v=ce6b77c73e">
+    <link rel="modulepreload" href="js/core/settings.js?v=41cf9a7781">
+    <link rel="modulepreload" href="js/i18n/index.js?v=08519d481b">
+    <link rel="modulepreload" href="js/core/bus.js?v=3f3c30b152">
+    <link rel="modulepreload" href="js/core/reactive.js?v=d4f3ca4546">
+    <link rel="modulepreload" href="js/core/util.js?v=00fd2a8f40">
+    <link rel="modulepreload" href="js/core/html.js?v=115d75f5e5">
+    <link rel="modulepreload" href="js/map/cluster.js?v=4288bb1e99">
+    <link rel="modulepreload" href="js/map/colors.js?v=14bcefe376">
+    <link rel="modulepreload" href="js/map/geo.js?v=6bb8f61295">
+    <link rel="modulepreload" href="js/map/markers.js?v=87d2d2442e">
+    <link rel="modulepreload" href="js/map/searchGroups.js?v=8db8390864">
+    <link rel="modulepreload" href="js/map/shapes.js?v=37001b9ac2">
+    <link rel="modulepreload" href="js/map/view.js?v=bb6901c2ed">
+    <link rel="modulepreload" href="js/services/content.js?v=3859f750e4">
+    <link rel="modulepreload" href="js/ui/icons.js?v=a94671e5a0">
+    <link rel="modulepreload" href="js/app/groups.js?v=dc3284f77a">
+    <link rel="modulepreload" href="js/ui/widgets.js?v=32d001d0dc">
+    <link rel="modulepreload" href="js/app/panes.js?v=5a58ae2b98">
+    <link rel="modulepreload" href="js/i18n/labels.js?v=ea4cbd2432">
+    <link rel="modulepreload" href="js/services/objects.js?v=1dcd1a21b7">
+    <link rel="modulepreload" href="js/ui/objectInfo.js?v=98ea8e847d">
+    <link rel="modulepreload" href="js/data/landmarks.js?v=e8a6b7f6c7">
+    <link rel="modulepreload" href="js/services/catalog.js?v=3215f3dd3e">
+    <link rel="modulepreload" href="js/data/cooking.js?v=91e52de2d7">
+    <link rel="modulepreload" href="js/services/cooking.js?v=e45341bb2c">
+    <link rel="modulepreload" href="js/panels/cooking/link.js?v=8adb76e8fa">
+    <link rel="modulepreload" href="js/data/armor.js?v=2b424f6a9e">
+    <link rel="modulepreload" href="js/services/armor.js?v=059cbf1d76">
+    <link rel="modulepreload" href="js/ui/groupLink.js?v=1a6d5ec5f2">
+    <link rel="modulepreload" href="js/data/amiibo.js?v=97cd34f6d5">
+    <link rel="modulepreload" href="js/data/weapons.js?v=72da922c8f">
+    <link rel="modulepreload" href="js/services/weapons.js?v=6eabde09ce">
+    <link rel="modulepreload" href="js/services/amiibo.js?v=a6b13f12ba">
+    <link rel="modulepreload" href="js/services/completion.js?v=5757a9ff9e">
+    <link rel="modulepreload" href="js/ui/dropdown.js?v=9b9952181c">
+    <link rel="modulepreload" href="js/app/collect.js?v=7eae89dfb0">
+    <link rel="modulepreload" href="js/data/searchPresets.js?v=3c46f00480">
+    <link rel="modulepreload" href="js/services/shops.js?v=2f97a73cdd">
+    <link rel="modulepreload" href="js/details/areas.js?v=9c142d9050">
+    <link rel="modulepreload" href="js/details/drawings.js?v=0d0fbb1548">
+    <link rel="modulepreload" href="js/details/korokPuzzle.js?v=4cc04c2596">
+    <link rel="modulepreload" href="js/details/rails.js?v=85a9014123">
+    <link rel="modulepreload" href="js/details/shopTable.js?v=e7c7bd1340">
+    <link rel="modulepreload" href="js/core/dataCodec.js?v=3b0627a074">
+    <link rel="modulepreload" href="js/services/query.js?v=00edcde967">
+    <link rel="modulepreload" href="js/i18n/amiibo.js?v=f2659ed0df">
+    <link rel="modulepreload" href="js/i18n/armor.js?v=ab182a1513">
+    <link rel="modulepreload" href="js/i18n/cooking.js?v=ae74f5d92c">
+    <link rel="modulepreload" href="js/i18n/weapons.js?v=46790373be">
+    <link rel="modulepreload" href="js/i18n/en.js?v=9e4637f9c3">
+    <link rel="modulepreload" href="js/i18n/ja.js?v=c2b767e76c">
+    <link rel="modulepreload" href="js/i18n/zh-TW.js?v=8f5509790f">
+    <link rel="modulepreload" href="js/services/levelScaling.js?v=57d60f6fec">
+    <link rel="modulepreload" href="js/map/hollowIcon.js?v=1d09725e51">
+    <link rel="modulepreload" href="js/map/imageDot.js?v=e07d23ff57">
+    <link rel="modulepreload" href="vendor/lucide-icons.js?v=8e49ba103a">
+    <link rel="modulepreload" href="js/data/quests.js?v=9d62a74d15">
+    <link rel="modulepreload" href="js/data/trueCompletion.js?v=89530198cc">
+    <link rel="modulepreload" href="js/services/savefile.js?v=e6aa6153be">
+    <link rel="modulepreload" href="js/map/footprint.js?v=87a817dda6">
+    <link rel="modulepreload" href="js/map/curves.js?v=08f57639d5">
+    <link rel="modulepreload" href="js/map/colorScale.js?v=699152d3bd">
+    <script type="module" src="js/main.js?v=708167745c"></script>
   </body>
 </html>
