@@ -23,6 +23,14 @@
   box-shadow: 0 0 50px 10px black;
 }
 
+/* Leaflet lets the images of its own panes be as wide as they are (max-width: none), not those of a pane
+   an app adds. The pin of the selected object is in the pane "front", which has no width of its own:
+   the reset of Tailwind (img { max-width: 100% }) made it 0 pixels wide, and only its shadow showed. */
+.leaflet-container .leaflet-pane img.leaflet-marker-icon {
+  max-width: none;
+  max-height: none;
+}
+
 .leaflet-container a {
   color: inherit;
 }

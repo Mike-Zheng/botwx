@@ -43,3 +43,4 @@ User-agent: *
 Allow: /
 Disallow: /assets/data/
 
+Sitemap: https://mike-zheng.github.io/botwx/sitemap.xml

@@ -12,15 +12,15 @@
     <meta name="application-name" content="Sheikah+">
     <meta name="theme-color" content="#070b12">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-    <link rel="canonical" href="./">
-    <link rel="alternate" type="text/markdown" title="llms.txt" href="./llms.txt">
+    <link rel="canonical" href="https://mike-zheng.github.io/botwx/">
+    <link rel="alternate" type="text/markdown" title="llms.txt" href="https://mike-zheng.github.io/botwx/llms.txt">
 
     <!-- Open Graph (Facebook, LINE, Discord, Slack, …) and the Twitter / X card. -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Sheikah+">
     <meta property="og:title" content="Sheikah+｜薩爾達傳說 曠野之息 互動地圖與攻略查表工具">
     <meta property="og:description" content="免費的曠野之息互動地圖：搜尋任何物件、素材、魔物、克洛格與神廟的位置，附圖鑑、食譜、防具、武器、100% 清單與存檔編輯器。繁中 / English / 日本語。">
-    <meta property="og:url" content="./">
+    <meta property="og:url" content="https://mike-zheng.github.io/botwx/">
     <meta property="og:locale" content="zh_TW">
     <meta property="og:locale:alternate" content="en_US">
     <meta property="og:locale:alternate" content="ja_JP">
@@ -35,7 +35,7 @@
       "@type": "WebApplication",
       "name": "Sheikah+",
       "alternateName": ["Sheikah Plus", "Sheikah+ 曠野之息互動地圖", "Sheikah+ Breath of the Wild Interactive Map"],
-      "url": "./",
+      "url": "https://mike-zheng.github.io/botwx/",
       "description": "Free interactive map and reference tools for The Legend of Zelda: Breath of the Wild. Search the map for any object, material, enemy, chest, Korok seed or shrine; browse the compendium, cooking recipes, armor upgrades, weapons, amiibo drops and a 100% completion checklist; edit a game_data.sav save file. In Traditional Chinese, English and Japanese. 免費的《薩爾達傳說 曠野之息》互動地圖與攻略查表工具。",
       "applicationCategory": "ReferenceApplication",
       "applicationSubCategory": "Video game map and guide",
@@ -77,22 +77,38 @@
     </script>
     <link rel="icon" href="favicon.ico">
 
+    <!-- The first connections to the other sites are opened while the page is still being read. -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet">
 
-    <!-- The map: Leaflet and its plugins. -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-contextmenu@1.4.0/dist/leaflet.contextmenu.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/leaflet-contextmenu@1.4.0/dist/leaflet.contextmenu.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/leaflet-hotline@0.4.0/dist/leaflet.hotline.min.js"></script>
-    <script src="vendor/leaflet-tilelayer-nogap.js"></script>
+    <!-- The interface font. Its stylesheet does not hold back the first paint (media is "print" until it
+         has arrived): the splash needs no text, and the text shows in a system font until then. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap"
+      media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap"></noscript>
 
-    <!-- Tailwind CSS, compiled in the browser: css/app.css is given to it by js/main.js. -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <!-- The map: Leaflet and its plugins, at fixed versions. The integrity values are the SHA-384 of the
+         files: a file that was changed on the CDN is refused instead of run (after changing a version,
+         compute it again: curl -sL <address> | openssl dgst -sha384 -binary | openssl base64 -A).
+         The scripts are deferred: they run in this order before js/main.js, as before, but no longer keep
+         the page (and the splash screen) from being drawn while they download. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+      integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-contextmenu@1.4.0/dist/leaflet.contextmenu.min.css"
+      integrity="sha384-npkWn9WNcdcL55STYwFJvl/tXUC+2r6bXKXFDsoQX8zIUe+0QD1vfTMiRrgvhUJv" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"
+      integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/leaflet-contextmenu@1.4.0/dist/leaflet.contextmenu.min.js"
+      integrity="sha384-HuGc9011PwALH2DyQdFp8chJfaHf+eBRYKU/6sgak35LUQTIE6E3S+PCFL1y1b2L" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/leaflet-hotline@0.4.0/dist/leaflet.hotline.min.js"
+      integrity="sha384-gdnax0otJ/CCgAgGlROZ9hwjxFtjIMr8FFnCHEwrpr4GHd+L0tVqjny3ZAxe4zkc" crossorigin="anonymous"></script>
+    <script defer src="vendor/leaflet-tilelayer-nogap.js"></script>
+
     <link rel="stylesheet" href="css/map.css">
 
     <style>
@@ -108,6 +124,7 @@
       #boot { z-index: 20000; transition: opacity .2s ease; } /* Above the map and the app's highest layer (tooltips, z-index 10000). */
       #boot.boot-done { opacity: 0; pointer-events: none; }
     </style>
+    <link rel="stylesheet" href="css/app.css" data-app-css>
   </head>
   <body>
     <div id="app"></div>
@@ -139,7 +156,96 @@
       </main>
     </noscript>
     <!-- The splash screen: a plain script, run right away, that draws it in #boot. -->
-    <script src="js/splash.js"></script>
+    <script src="js/splash.js" fetchpriority="high"></script>
+    <link rel="modulepreload" href="js/main.js">
+    <link rel="modulepreload" href="js/core/styles.js">
+    <link rel="modulepreload" href="js/app/start.js">
+    <link rel="modulepreload" href="js/services/mapData.js">
+    <link rel="modulepreload" href="js/services/meta.js">
+    <link rel="modulepreload" href="js/services/msg.js">
+    <link rel="modulepreload" href="js/ui/tooltip.js">
+    <link rel="modulepreload" href="js/app/mapApp.js">
+    <link rel="modulepreload" href="js/app/shell.js">
+    <link rel="modulepreload" href="js/panels/search.js">
+    <link rel="modulepreload" href="js/panels/filter.js">
+    <link rel="modulepreload" href="js/panels/compendium.js">
+    <link rel="modulepreload" href="js/panels/cooking.js">
+    <link rel="modulepreload" href="js/panels/armor.js">
+    <link rel="modulepreload" href="js/panels/weapons.js">
+    <link rel="modulepreload" href="js/panels/amiibo.js">
+    <link rel="modulepreload" href="js/panels/completion.js">
+    <link rel="modulepreload" href="js/panels/collectBadge.js">
+    <link rel="modulepreload" href="js/panels/tools.js">
+    <link rel="modulepreload" href="js/panels/saveEditor.js">
+    <link rel="modulepreload" href="js/panels/settings.js">
+    <link rel="modulepreload" href="js/panels/layers.js">
+    <link rel="modulepreload" href="js/details/object.js">
+    <link rel="modulepreload" href="js/details/shrine.js">
+    <link rel="modulepreload" href="js/details/place.js">
+    <link rel="modulepreload" href="js/core/assets.js">
+    <link rel="modulepreload" href="js/services/StaticRadar.js">
+    <link rel="modulepreload" href="js/core/settings.js">
+    <link rel="modulepreload" href="js/i18n/index.js">
+    <link rel="modulepreload" href="js/core/bus.js">
+    <link rel="modulepreload" href="js/core/reactive.js">
+    <link rel="modulepreload" href="js/core/util.js">
+    <link rel="modulepreload" href="js/core/html.js">
+    <link rel="modulepreload" href="js/map/cluster.js">
+    <link rel="modulepreload" href="js/map/colors.js">
+    <link rel="modulepreload" href="js/map/geo.js">
+    <link rel="modulepreload" href="js/map/markers.js">
+    <link rel="modulepreload" href="js/map/searchGroups.js">
+    <link rel="modulepreload" href="js/map/shapes.js">
+    <link rel="modulepreload" href="js/map/view.js">
+    <link rel="modulepreload" href="js/services/content.js">
+    <link rel="modulepreload" href="js/ui/icons.js">
+    <link rel="modulepreload" href="js/app/groups.js">
+    <link rel="modulepreload" href="js/ui/widgets.js">
+    <link rel="modulepreload" href="js/app/panes.js">
+    <link rel="modulepreload" href="js/i18n/labels.js">
+    <link rel="modulepreload" href="js/services/objects.js">
+    <link rel="modulepreload" href="js/ui/objectInfo.js">
+    <link rel="modulepreload" href="js/data/landmarks.js">
+    <link rel="modulepreload" href="js/services/catalog.js">
+    <link rel="modulepreload" href="js/data/cooking.js">
+    <link rel="modulepreload" href="js/services/cooking.js">
+    <link rel="modulepreload" href="js/panels/cooking/link.js">
+    <link rel="modulepreload" href="js/data/armor.js">
+    <link rel="modulepreload" href="js/services/armor.js">
+    <link rel="modulepreload" href="js/ui/groupLink.js">
+    <link rel="modulepreload" href="js/data/amiibo.js">
+    <link rel="modulepreload" href="js/data/weapons.js">
+    <link rel="modulepreload" href="js/services/weapons.js">
+    <link rel="modulepreload" href="js/services/amiibo.js">
+    <link rel="modulepreload" href="js/services/completion.js">
+    <link rel="modulepreload" href="js/ui/dropdown.js">
+    <link rel="modulepreload" href="js/app/collect.js">
+    <link rel="modulepreload" href="js/data/searchPresets.js">
+    <link rel="modulepreload" href="js/services/shops.js">
+    <link rel="modulepreload" href="js/details/areas.js">
+    <link rel="modulepreload" href="js/details/drawings.js">
+    <link rel="modulepreload" href="js/details/korokPuzzle.js">
+    <link rel="modulepreload" href="js/details/rails.js">
+    <link rel="modulepreload" href="js/details/shopTable.js">
+    <link rel="modulepreload" href="js/core/dataCodec.js">
+    <link rel="modulepreload" href="js/services/query.js">
+    <link rel="modulepreload" href="js/i18n/amiibo.js">
+    <link rel="modulepreload" href="js/i18n/armor.js">
+    <link rel="modulepreload" href="js/i18n/cooking.js">
+    <link rel="modulepreload" href="js/i18n/weapons.js">
+    <link rel="modulepreload" href="js/i18n/en.js">
+    <link rel="modulepreload" href="js/i18n/ja.js">
+    <link rel="modulepreload" href="js/i18n/zh-TW.js">
+    <link rel="modulepreload" href="js/services/levelScaling.js">
+    <link rel="modulepreload" href="js/map/hollowIcon.js">
+    <link rel="modulepreload" href="js/map/imageDot.js">
+    <link rel="modulepreload" href="vendor/lucide-icons.js">
+    <link rel="modulepreload" href="js/data/quests.js">
+    <link rel="modulepreload" href="js/data/trueCompletion.js">
+    <link rel="modulepreload" href="js/services/savefile.js">
+    <link rel="modulepreload" href="js/map/footprint.js">
+    <link rel="modulepreload" href="js/map/curves.js">
+    <link rel="modulepreload" href="js/map/colorScale.js">
     <script type="module" src="js/main.js"></script>
   </body>
 </html>

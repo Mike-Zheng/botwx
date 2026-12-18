@@ -21,4 +21,4 @@ Sheikah+ 是免費、免安裝的《薩爾達傳說 曠野之息》互動地圖�
 
 ## Links
 
-- [Sheikah+](./): the app (needs JavaScript)
+- [Sheikah+](https://mike-zheng.github.io/botwx/): the app (needs JavaScript)
