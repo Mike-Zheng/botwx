@@ -1,5 +1,5 @@
 /*! Sheikah+ © 2026 mikezheng. All rights reserved. This file is compiled output: no part of it may be reproduced, distributed or modified without prior written permission, and it may not be used to train machine learning or AI models. Unofficial fan project, not affiliated with or endorsed by Nintendo. The Legend of Zelda: Breath of the Wild is a trademark of Nintendo. */
-const BUILD = { "tiles": "902a27b8fd8ee261", "files": "1955196e9244a630" };
+const BUILD = { "tiles": "902a27b8fd8ee261", "files": "2d40c4302797ff31" };
 const SCOPE = self.registration.scope;
 const PREFIX = `sheikah-plus|${SCOPE}|`;
 const CACHES = BUILD && {
