@@ -95,8 +95,8 @@
          downloads when a character of theirs is on the page (tools/subset-font.mjs writes them and this
          stylesheet). The stylesheet does not hold back the first paint (media is "print" until it has
          arrived): the splash needs no text, and the text shows in a system font until then. -->
-    <link rel="stylesheet" href="assets/fonts/chiron/chiron-goround-tc.css?v=7495e36d82" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="assets/fonts/chiron/chiron-goround-tc.css?v=7495e36d82"></noscript>
+    <link rel="stylesheet" href="assets/fonts/chiron/chiron-goround-tc.css?v=c4990c4681" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="assets/fonts/chiron/chiron-goround-tc.css?v=c4990c4681"></noscript>
 
     <!-- The map: Leaflet and its plugins, at fixed versions. The integrity values are the SHA-384 of the
          files: a file that was changed on the CDN is refused instead of run (after changing a version,
@@ -119,7 +119,7 @@
       integrity="sha384-gdnax0otJ/CCgAgGlROZ9hwjxFtjIMr8FFnCHEwrpr4GHd+L0tVqjny3ZAxe4zkc" crossorigin="anonymous"></script>
     <script defer src="vendor/leaflet-tilelayer-nogap.js?v=3c426c71f2"></script>
 
-    <link rel="stylesheet" href="css/map.css?v=a88b2ea5ba">
+    <link rel="stylesheet" href="css/map.css?v=98bf7bca53">
     <!-- The picture of the whole world that the map shows under its tiles: asked for now, not once the
          app has started and made the map, so that the map is not black while its tiles load. -->
     <link rel="preload" as="image" href="assets/img/tiles/base.webp">
@@ -143,11 +143,11 @@
       #boot { z-index: 20000; transition: opacity .2s ease; } /* Above the map and the app's highest layer (tooltips, z-index 10000). */
       #boot.boot-done { opacity: 0; pointer-events: none; }
     </style>
-    <link rel="stylesheet" href="css/app.css?v=fc784c569a" data-app-css>
-    <link rel="modulepreload" href="js/main.js?v=b8eff538df">
-    <link rel="modulepreload" href="js/start-QSGMYBVG.js">
-    <link rel="modulepreload" href="js/chunk-QPHKGBI4.js">
-    <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/data/startup.dat?v=618861aade" data-startup-data>
+    <link rel="stylesheet" href="css/app.css?v=83f0beb0bc" data-app-css>
+    <link rel="modulepreload" href="js/main.js?v=91ddec6ecc">
+    <link rel="modulepreload" href="js/start-HBTLO62A.js">
+    <link rel="modulepreload" href="js/chunk-QP52KKVP.js">
+    <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/data/startup.dat?v=04fc95d12b" data-startup-data>
     <meta name="service-worker" content="sw.js">
   </head>
   <body>
@@ -181,6 +181,6 @@
     </noscript>
     <!-- The splash screen: a plain script, run right away, that draws it in #boot. -->
     <script src="js/splash.js?v=2390da56ba" fetchpriority="high"></script>
-    <script type="module" src="js/main.js?v=b8eff538df"></script>
+    <script type="module" src="js/main.js?v=91ddec6ecc"></script>
   </body>
 </html>

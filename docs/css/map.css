@@ -114,6 +114,21 @@
 .map-location.collect-todo .location-marker-type {
   color: #7dd3fc;
 }
+/* Found: a check mark before the name (js/map/markers.js PlaceLabel). */
+.map-location.collect-done::before {
+  content: '✓';
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 4px;
+  border: 1.5px solid #fff;
+  border-radius: 9999px;
+  background: #0f5132;
+  color: #fff;
+  font: 700 9px/10px sans-serif;
+  text-align: center;
+  vertical-align: 1px;
+}
 
 /* Names under the icons (shrines, villages, shops...): only when zoomed in. */
 .map-marker {
@@ -186,8 +201,25 @@
   cursor: pointer;
 }
 .collect-pin.collect-pin-done {
+  position: relative;
+  overflow: visible;
   background: #7dd3fc;
   color: #0b1a24;
+}
+/* A found item has a check mark too, so that found and not found differ by more than fill and colour. */
+.collect-pin.collect-pin-done::after {
+  content: '✓';
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid #fff;
+  border-radius: 9999px;
+  background: #0f5132;
+  color: #fff;
+  font: 700 8px/9px sans-serif;
+  text-align: center;
 }
 .collect-pin.has-image {
   overflow: hidden;
@@ -201,6 +233,13 @@
 }
 .collect-pin.has-image.collect-pin-done img {
   filter: none;
+}
+/* (The picture is rounded itself, so that the check mark can stick out of the pin.) */
+.collect-pin.has-image.collect-pin-done {
+  overflow: visible;
+}
+.collect-pin.has-image.collect-pin-done img {
+  border-radius: 9999px;
 }
 
 /* Collection mode: the outline of a marker still to find (js/map/hollowIcon.js) has its own halo. */
@@ -331,4 +370,14 @@
 }
 .height-legend-sample:hover {
   outline: 1px solid white;
+}
+
+/* The "I'm here" pin (map/hereMarker.js): it stands on its point. */
+.here-pin {
+  background: none;
+  border: none;
+}
+.here-pin svg {
+  display: block;
+  filter: drop-shadow(0 1px 2px #000a);
 }
